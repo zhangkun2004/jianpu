@@ -1,6 +1,6 @@
 version=10.9
 exe=JianpuPlayer-10.9.exe
 exe_url=https://github.com/zhangkun2004/jianpu/releases/download/v10.9/JianpuPlayer-10.9.exe
-size=456704
-sha256=92b5e306f72beee684237d2fb34ffff1be7dfcca8b6d7049e02eadefe62eaf3c
+size=186368
+sha256=7cf6fcc128527dc9c68b30d09d4d145a8bde27ed53dda194d69d97aaa155b950
 notes=① 公告改成消息栏：可以有多条，左边挑、右边看，没读的带 ●，按钮上显示未读数。② 桌面快捷方式换成 Q 版头像图标，更新后第一次启动自动刷新。③ 「有更新」成为列表最上面一条，按钮写「立即更新到 vX.X」。
