@@ -1,5 +1,0 @@
-version=10.9
-exe=JianpuPlayer-10.8.exe
-size=80384
-sha256=1cc314137043d905a02a997ab009c1d60b5d2e3a6e19f81deb01a1484ef5234d
-notes=这是测试清单，用来验证公告里的更新段。
