@@ -6,16 +6,16 @@
 
 - 最新绿色版（免安装）：[Releases](https://github.com/zhangkun2004/jianpu/releases/latest)
 - 解压后双击 简谱自动演奏器.exe，先看包里的「开始看这里.txt」。
-- v10.7 之后不用再手动换包：工具会自己更新。
+- 第一次运行会在桌面放一个快捷方式「简谱自动演奏器」，只建一次。
 
-## 工具自更新（v10.7）
+## 更新（v10.8 起只在公告里提示）
 
-启动时读 `dist/update.txt`，发现 version 比当前大就弹窗：立即更新 / 稍后 / 跳过此版本。
+没有单独的更新弹窗。有新版本时，公告正文末尾会多一段：【有更新】vX.X + 一句更新说明，
+公告窗口底部多一个「立即更新」按钮；点「知道了」等于这一版先跳过，等再出新版再提示。
 
 - 流程：下载 `dist/JianpuPlayer-x.y.exe` → 校验大小 + SHA256 → 旧的改名 .old → 换上 → 重启。
 - 任何一步失败自动回滚，不会留下打不开的包；下次启动会删掉 .old。
-- 手动检查：工具条「公告」→「检查更新」。
-- 配置：`update_url`（清单地址，可 | 多写）、`update_auto=1/0`、`update_skip`。
+- 清单：`dist/update.txt`；配置项 `update_url`、`update_auto`、`update_skip`。
 
 ## 公告（启动时自动拉取）
 
@@ -27,19 +27,21 @@
 
 全失败才退回读本地的 公告.txt。
 
-## 谱子在线更新（v10.6）
+## 谱子在线更新（后台自动）
 
-工具启动时会在后台比对 scores/scores.txt 清单，只下载有变化的谱子，替换前把旧的存成 xxx.txt.bak。
+启动时在后台比对 scores/scores.txt 清单，只下载有变化的谱子，替换前把旧的存成 xxx.txt.bak。
 
-- 手动：主界面「↓ 更新谱子」按钮；不想自动就把「启动时检查」勾掉（score_auto=0）。
+- 界面上没有开关；不想自动就改 `score_auto=0`。
 - 作者更新谱子：`.txt` 传到 `scores/`，并在 `scores/scores.txt` 里加一行文件名。
 
 ## 命令行自检
 
 - `--noticecheck 结果.txt`：拉一次公告
+- `--noticepeek 结果.txt`：看「公告 + 有更新段」合成后的完整文本
 - `--scoresync 结果.txt`：跑一次谱子同步
-- `--updatecheck 结果.txt`：看更新清单与新版本判断
+- `--updatecheck 结果.txt`：看更新清单与新旧判断
 - `--updateapply 结果.txt`：走一遍下载+校验+换文件（不重启）
+- `--shortcut 结果.txt`：建桌面快捷方式并回报路径
 
 ## 说明
 
