@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           for name in JianpuPlayer-10.27.exe JianpuPlayer-10.27.zip; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/dist/$name?ref=$GITHUB_SHA" > "$name"
+            curl --fail --silent --show-error --location --retry 3 --output "$name" "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/dist/$name"
           done
           echo '868c402217ae0f8f67567f7bf076e330aac8cbd73f6b2c80da920477dc649f99  JianpuPlayer-10.27.exe' | sha256sum --check -
           echo '24b25315645a2455670f65f5efec90fa1a16282e6258ba8e2b3f5c25f20fd201  JianpuPlayer-10.27.zip' | sha256sum --check -
