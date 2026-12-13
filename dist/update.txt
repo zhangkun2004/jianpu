@@ -1,9 +1,8 @@
-version=10.20
-exe=JianpuPlayer-10.20.exe
-exe_url=https://ghfast.top/https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.20.exe
-exe_url2=https://gh-proxy.com/https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.20.exe
-exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.20.exe
-exe_url4=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.20.exe
-size=197120
-sha256=db326cb9d7dc80909d59d0aba4825298810020829df3e63b523bc78d5d6bdc85
-notes=悬浮球能压住游戏画面了：收起时生成的球窗口没带 TOPMOST，SetWindowPos 调了也不生效，现在改成重设 TopMost 并每 0.6 秒复查；载入谱子从程序所在目录开始；收起/展开方向修正。
+version=10.27
+exe=JianpuPlayer-10.27.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.27.exe
+exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.27.exe
+exe_url3=https://github.com/zhangkun2004/jianpu/releases/download/v10.27/JianpuPlayer-10.27.exe
+size=198656
+sha256=868c402217ae0f8f67567f7bf076e330aac8cbd73f6b2c80da920477dc649f99
+notes=升调、降调和半音独立发给游戏窗口，不再拉走光标。支持整曲固定音区，修复换谱参数串用，改进节拍与停止松键。更新后建议先做音区测试。
