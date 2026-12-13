@@ -1,6 +1,6 @@
-version=10.11
-exe=JianpuPlayer-10.11.exe
-exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.11.exe
-size=186368
-sha256=af9ff17d2b25ec2f8648961179181e745ccf50f1991daef631adb81cef1e0c74
-notes=退出流程验证版：功能与 10.10 完全一样，只把版本号推到 10.11。用来确认「更新完成→点确定」之后不再出现「集合已修改」的报错框。
+version=10.12
+exe=JianpuPlayer-10.12.exe
+exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.12.exe
+size=193024
+sha256=eff01a0f42f7a9a1799aa4b2bc3d4a21476876bd466d3a0af9520d9f4ccc4fed
+notes=悬浮条可以收成一颗圆形悬浮球（点右上角小头像收起，点球展开，球就是那个 Q 版头像）；演奏时球外圈变绿。另外修好了「从临时目录跑会改桌面快捷方式」和「球里没有头像」两个问题。
