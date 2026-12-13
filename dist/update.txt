@@ -1,6 +1,6 @@
-version=10.10
-exe=JianpuPlayer-10.10.exe
-exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.10.exe
+version=10.11
+exe=JianpuPlayer-10.11.exe
+exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.11.exe
 size=186368
-sha256=f657e446eedb0c92e26ff8cf01ef22f1626fbd12a7f77aa17f1426820594f979
-notes=① 修掉更新完退出时弹的「集合已修改」报错框，改成静默退出。② 其余同 10.9：公告消息栏、Q 版头像图标、更新提示收进公告。
+sha256=af9ff17d2b25ec2f8648961179181e745ccf50f1991daef631adb81cef1e0c74
+notes=退出流程验证版：功能与 10.10 完全一样，只把版本号推到 10.11。用来确认「更新完成→点确定」之后不再出现「集合已修改」的报错框。
