@@ -1,0 +1,37 @@
+name: Publish JianpuPlayer v10.27
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-10-27.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'zhangkun2004/jianpu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the approved assets and publish v10.27
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in JianpuPlayer-10.27.exe JianpuPlayer-10.27.zip; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/dist/$name?ref=$GITHUB_SHA" > "$name"
+          done
+          echo '868c402217ae0f8f67567f7bf076e330aac8cbd73f6b2c80da920477dc649f99  JianpuPlayer-10.27.exe' | sha256sum --check -
+          echo '24b25315645a2455670f65f5efec90fa1a16282e6258ba8e2b3f5c25f20fd201  JianpuPlayer-10.27.zip' | sha256sum --check -
+          cat > notes.md <<'END_NOTES'
+          简谱自动演奏器 v10.27 正式版 · 2026-12-14
+          
+          · 竹笛升调、降调和半音直接发给游戏窗口，演奏时不再拉走光标。手动松开同一个鼠标键后，演奏器会尝试恢复当前音区。
+          · 支持 @zone=up 和 @zone=down 固定整首音区，连续半音保持按住。兼容带「退出、升调、半音、降调」提示的面板。
+          · 换谱时保留用户的默认键位、速度和松键设置。选段沿用所在曲谱的参数，减少换区和长音带来的节拍偏差。
+          · F9 停止，F10 急停。急停不会强制松开用户的鼠标按键。
+          
+          建议先运行「音区测试」。不同游戏对窗口消息的支持会有差异。
+          
+          首次安装请下载 **JianpuPlayer-10.27.zip**，完整解压后运行「简谱自动演奏器.exe」。已有用户可在公告中更新，或关闭旧版后用 EXE 替换主程序并保留原文件名。
+          END_NOTES
+          gh release create v10.27 JianpuPlayer-10.27.exe JianpuPlayer-10.27.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title '简谱自动演奏器 v10.27' --notes-file notes.md
