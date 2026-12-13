@@ -1,6 +1,8 @@
-version=10.12
-exe=JianpuPlayer-10.12.exe
-exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.12.exe
-size=193024
-sha256=eff01a0f42f7a9a1799aa4b2bc3d4a21476876bd466d3a0af9520d9f4ccc4fed
-notes=悬浮条可以收成一颗圆形悬浮球（点右上角小头像收起，点球展开，球就是那个 Q 版头像）；演奏时球外圈变绿。另外修好了「从临时目录跑会改桌面快捷方式」和「球里没有头像」两个问题。
+version=10.13
+exe=JianpuPlayer-10.13.exe
+exe_url=https://ghfast.top/https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.13.exe
+exe_url2=https://gh-proxy.com/https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.13.exe
+exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.13.exe
+size=194048
+sha256=dc0ff41cac1095cadca3442084b8b3b4e7fbb5e6c840e0b4c1a276fb500764d4
+notes=修「更新时 ERR 下载失败」：GitHub 直连限额 60 次/小时，超了 403；某些网络还会掐断下载。现在清单和 exe 都会自动换镜像（ghfast/gh-proxy/jsDelivr），大小不对的字节直接丢弃换下一家。
