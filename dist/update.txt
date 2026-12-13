@@ -1,6 +1,6 @@
-version=10.9
-exe=JianpuPlayer-10.9.exe
-exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.9.exe
+version=10.10
+exe=JianpuPlayer-10.10.exe
+exe_url=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.10.exe
 size=186368
-sha256=d4e774ccfdd8a0d995e8a4c4b35641fc23cdaac7350f5b6ca1e380221ed9cf13
-notes=① 公告改成消息栏：可以有多条，左边挑、右边看，没读的带 ●，按钮上显示未读数。② 桌面快捷方式换成 Q 版头像图标，更新后第一次启动自动刷新。③ 「有更新」成为列表最上面一条，按钮写「立即更新到 vX.X」。
+sha256=f657e446eedb0c92e26ff8cf01ef22f1626fbd12a7f77aa17f1426820594f979
+notes=① 修掉更新完退出时弹的「集合已修改」报错框，改成静默退出。② 其余同 10.9：公告消息栏、Q 版头像图标、更新提示收进公告。
