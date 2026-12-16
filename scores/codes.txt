@@ -1,5 +1,6 @@
 # 简谱短号表（由 tools/score_codes.py 自动生成，请勿手改）
 # 格式：短号|曲谱文件名。把 .txt 传到 scores/ 并 push 后，GitHub Action 会自动更新本表。
+B2XV|mobile_scores.txt
 37NJ|小跳蛙_修改版_手机版.txt
 T6TM|小跳蛙_修改版_电脑版.txt
 M4RV|花海_原谱_手机版.txt
