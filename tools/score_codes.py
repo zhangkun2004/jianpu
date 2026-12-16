@@ -21,7 +21,7 @@ from pathlib import Path
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 BASE_LENGTH = 4
 MAX_LENGTH = 12
-RESERVED = {"scores.txt", "codes.txt"}
+RESERVED = {"scores.txt", "mobile_scores.txt", "codes.txt"}
 
 
 def prefix_code(name, length):
