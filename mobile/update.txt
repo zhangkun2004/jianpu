@@ -1,6 +1,6 @@
-versionCode=7
-versionName=0.3.1
-apk=mobile/JianpuMobile-v0.3.1.apk
-sha256=d26c902356289f2205bde3613b143a0719cd154a87126de30213eea85590700e
-size=95302
-notes=深色卡片悬浮窗 + 应用内更新验证版（与 v0.3.0 功能相同，仅版本号+1）
+versionCode=8
+versionName=0.4.0
+apk=mobile/JianpuMobile-v0.4.0.apk
+sha256=aaae3f71a3ec3cc4da047a914b32859478834236c519c169daf2d651e5b20068
+size=103494
+notes=输入短号加载谱子：查表→下载→17 键校验→存入本机
