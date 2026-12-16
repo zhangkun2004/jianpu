@@ -1,6 +1,6 @@
-versionCode=17
-versionName=1.0.3
-apk=mobile/JianpuMobile-v1.0.3.apk
-sha256=1699474fd0738f3cf85ee4340431e6a36f6901ccd5211fc8ac8c281166db8b4a
-size=1079808
-notes=点圆形播放键后立即开始，不再等 3 秒倒计时
+versionCode=18
+versionName=1.0.4
+apk=mobile/JianpuMobile-v1.0.4.apk
+sha256=13d1b88a61dd453a95cc4acf50ac8c3c7671b7eb11005fa7b42c2c96736a6e03
+size=1083904
+notes=演奏条自动避开琴键、可拖动续弹；亮背景也认得出琴键
