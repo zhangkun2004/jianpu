@@ -4,9 +4,18 @@
 
 ## 下载
 
-- [下载 v10.27 免安装 ZIP](https://github.com/zhangkun2004/jianpu/releases/download/v10.27/JianpuPlayer-10.27.zip) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.27)
+- **最新 v10.28 单文件 EXE**：[JianpuPlayer-10.28.exe](https://github.com/zhangkun2004/jianpu/blob/main/dist/JianpuPlayer-10.28.exe)（113,152 字节；关闭旧版后替换旧 exe 即可）
+- [v10.27 免安装 ZIP](https://github.com/zhangkun2004/jianpu/releases/download/v10.27/JianpuPlayer-10.27.zip) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.27)
 - 解压后双击 简谱自动演奏器.exe，先看包里的「开始看这里.txt」。
 - 第一次运行会在桌面放一个快捷方式，图标是 Q 版头像；升级后会自动刷新图标。
+
+## v10.28 短号加载（2026-12-17）
+
+「快速选谱」右边新增「短号」输入框：输入短号后按回车或点「加载短号」，会自动从公开仓 `scores/codes.txt` 查表、下载对应曲谱到工具目录并载入；下载过的曲谱会出现在「快速选谱」列表里，旧文件保留 `.bak`。
+
+- 电脑版短号：`小跳蛙_修改版_电脑版` **T6TM**、`花海_原谱_电脑版` **S38H**、`荒_副歌_悠扬版_电脑版` **5BJH**、`譬如我_简谱_电脑版` **5UUS**、`鸟之诗_前奏_电脑版` **MU96**
+- 特殊短号 `XL520`：一次加载短号表里的全部 `_电脑版.txt` 曲谱
+- 手机版短号也能查到（文件名带 `_手机版`）；电脑版建议用上面 5 个电脑版短号。短号表来自 `score_url` 同目录的 `codes.txt`，需要联网
 
 ## v10.27 竹笛演奏
 
