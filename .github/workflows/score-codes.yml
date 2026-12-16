@@ -1,0 +1,40 @@
+name: 自动更新短号表
+
+# 把 .txt 传到 scores/ 并 push 后：扫描 scores/*.txt，按曲名 SHA-256 生成 4 位短号，
+# 更新 scores/codes.txt（撞号时自动加长）。短号表是手机 App 的「输入短号加载」使用的索引。
+on:
+  push:
+    paths:
+      - 'scores/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: score-codes
+  cancel-in-progress: false
+
+jobs:
+  update-codes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 生成短号表
+        run: python3 tools/score_codes.py
+
+      - name: 有变化才提交
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -- scores/codes.txt
+          if git diff --cached --quiet; then
+            echo "短号表无变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自动更新短号表 [skip ci]"
+          git push origin "HEAD:${BRANCH}"
