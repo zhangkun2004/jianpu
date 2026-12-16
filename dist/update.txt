@@ -1,7 +1,7 @@
-version=10.28
-exe=JianpuPlayer-10.28.exe
-exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.28.exe
-exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.28.exe
-size=113152
-sha256=687863abda2671e92bb3f49cbb80def31e8331a6fe6d8402004efd83623927b7
-notes=「快速选谱」新增短号加载：输入短号自动下载曲谱并载入；XL520 一次加载全部电脑版曲谱。
+version=10.29
+exe=JianpuPlayer-10.29.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.29.exe
+exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.29.exe
+size=114688
+sha256=2f4d5fbc4fe04b2084234c71d8395b9134421b0371003526b2e04784669670c3
+notes=「快速选谱」新增收藏（收藏置顶）；悬浮条新增上一首/下一首和收藏按钮；短号加载照旧。

@@ -4,10 +4,16 @@
 
 ## 下载
 
-- **最新 v10.28 单文件 EXE**：[JianpuPlayer-10.28.exe](https://github.com/zhangkun2004/jianpu/blob/main/dist/JianpuPlayer-10.28.exe)（113,152 字节；关闭旧版后替换旧 exe 即可）
+- **最新 v10.29 单文件 EXE**：[JianpuPlayer-10.29.exe](https://github.com/zhangkun2004/jianpu/blob/main/dist/JianpuPlayer-10.29.exe)（114,688 字节；关闭旧版后替换旧 exe 即可）
 - [v10.27 免安装 ZIP](https://github.com/zhangkun2004/jianpu/releases/download/v10.27/JianpuPlayer-10.27.zip) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.27)
 - 解压后双击 简谱自动演奏器.exe，先看包里的「开始看这里.txt」。
 - 第一次运行会在桌面放一个快捷方式，图标是 Q 版头像；升级后会自动刷新图标。
+
+## v10.29 收藏 + 上一首 / 下一首（2026-12-17）
+
+- 「快速选谱」右边新增「☆ 收藏」：点一下收藏当前曲谱，再点取消；收藏的谱会排在「快速选谱」最前面，收藏记录保存在 `演奏器设置.txt` 里。
+- 悬浮条新增「◀ 上一首」「▶ 下一首」和「☆」三个小按钮，不用切回主界面也能换歌；☆ 未收藏、★ 已收藏。
+- v10.28 的短号加载（含 XL520）照旧。
 
 ## v10.28 短号加载（2026-12-17）
 
