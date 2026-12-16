@@ -1,6 +1,6 @@
-versionCode=15
-versionName=1.0.1
-apk=mobile/JianpuMobile-v1.0.1.apk
-sha256=f574336bec7f4d79171d9ba4a25593f599e6b77accec6de2e4b724e657fc1438
-size=566333
-notes=修正悬浮窗：大肥鱼头像整圆显示，海边图铺在展开背景上；保留个性化与《花海》曲库
+versionCode=16
+versionName=1.0.2
+apk=mobile/JianpuMobile-v1.0.2.apk
+sha256=d82d448960698a91f4dd646723bbe32789c322f9c8a38c506da34220b3c3426c
+size=1083904
+notes=新应用图标：可爱的蓝发动漫头像；功能与 v1.0.1 相同
