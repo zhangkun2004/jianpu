@@ -1,6 +1,6 @@
-versionCode=11
-versionName=0.5.0
-apk=mobile/JianpuMobile-v0.5.0.apk
-sha256=693d1e6595f66bc065b88d063fbec668441917db4425cd72386ec7d19ad1c4c3
-size=107665
-notes=后台保活常驻通知；更新或被清理后重开 App 自动恢复无障碍（需一次 ADB 授权）；开机自检
+versionCode=14
+versionName=1.0.0
+apk=mobile/JianpuMobile-v1.0.0.apk
+sha256=9b57c9680a5fff2532803d68f910d4787c319f9a3bd37057b4ced8b07c84cbfd
+size=566333
+notes=新版清爽界面；新增个性化背景、悬浮球头像与背景；默认曲库只留《花海》
