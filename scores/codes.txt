@@ -1,5 +1,6 @@
 # 简谱短号表（由 tools/score_codes.py 自动生成，请勿手改）
 # 格式：短号|曲谱文件名。把 .txt 传到 scores/ 并 push 后，GitHub Action 会自动更新本表。
+# 自动生成流程验证（这条注释会被工作流删掉）
 6ECN|花海_原谱.txt
 W3PS|荒_副歌_悠扬版.txt
 G4K5|譬如我_简谱.txt
