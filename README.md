@@ -43,12 +43,19 @@
 - 下载源优先用 `exe_url`；没写就按 `update_url` 的目录拼文件名，在地址链上挨个试。
 - 任何一步失败自动回滚，不会留下打不开的包；下次启动删掉 `.old`。
 
+## 曲库清单（按平台）
+
+- 电脑版：`scores/scores.txt`（只列 `_电脑版` 曲谱）。
+- 手机版：`scores/mobile_scores.txt`（只列 `_手机版` 曲谱）。
+- `scores.txt`、`mobile_scores.txt`、`codes.txt` 是清单/索引，不是曲谱；短号生成脚本会跳过它们。
+
 ## 谱子在线更新（后台自动）
 
 启动时比对 `scores/scores.txt` 清单，只下载有变化的谱子，替换前把旧的存成 `xxx.txt.bak`。
 
 - 界面上没有开关；不想自动就改 `score_auto=0`。
-- 作者更新谱子：`.txt` 传到 `scores/`，并在 `scores/scores.txt` 里加一行文件名。
+- 作者更新谱子：`.txt` 传到 `scores/`，电脑版在 `scores/scores.txt`、手机版在 `scores/mobile_scores.txt` 各加一行文件名。
+- 手机版从 v1.0.0 起不再自动同步在线曲库；手机版曲谱仍可通过短号加载（见下）。
 
 ## 手机版短号（v0.4.0 起）
 
@@ -56,7 +63,7 @@
 
 - 短号 = 曲名（文件名去掉 `.txt`）的 SHA-256 前 20 位，转成 4 位 Base32；字母表去掉了容易看混的 `0/O/1/I`。例如 `鸟之诗_前奏` → `K5G6`。
 - 不同曲目撞到同一个 4 位短号时，冲突项自动加长到 5 位（还不够就继续加长），手机端输入加长后的完整短号即可。
-- 手机只输入短号就能加载那一首，不需要改 `scores.txt`；如果想让所有手机自动同步，仍按上面把文件名加进 `scores/scores.txt`。
+- 手机只输入短号就能加载那一首，不需要改清单；手机版曲库清单是 `scores/mobile_scores.txt`（v1.0.0 起不再自动同步）。
 - 想手动重算：`python3 tools/score_codes.py`（在仓库根目录运行）。手机源码仓的 `scripts/score_codes.py` 是同一份脚本。
 
 ## 命令行自检
