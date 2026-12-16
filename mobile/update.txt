@@ -1,6 +1,6 @@
-versionCode=8
-versionName=0.4.0
-apk=mobile/JianpuMobile-v0.4.0.apk
-sha256=782d80f549c6777fc2276fc83548b06ddca0c7016c917f8c1259edafa5e569e3
+versionCode=9
+versionName=0.4.1
+apk=mobile/JianpuMobile-v0.4.1.apk
+sha256=9a215f0363cbeb1454a7aed6448173dfe914675e07fde5b3a8ff3c37617770c8
 size=103494
-notes=输入短号加载谱子：查表→下载→17 键校验→存入本机
+notes=无障碍掉线提醒；更新入口搬进公告；短号加载谱子
