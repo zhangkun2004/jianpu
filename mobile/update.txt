@@ -1,6 +1,6 @@
 versionCode=8
 versionName=0.4.0
 apk=mobile/JianpuMobile-v0.4.0.apk
-sha256=aaae3f71a3ec3cc4da047a914b32859478834236c519c169daf2d651e5b20068
+sha256=782d80f549c6777fc2276fc83548b06ddca0c7016c917f8c1259edafa5e569e3
 size=103494
 notes=输入短号加载谱子：查表→下载→17 键校验→存入本机
