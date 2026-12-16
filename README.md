@@ -50,6 +50,15 @@
 - 界面上没有开关；不想自动就改 `score_auto=0`。
 - 作者更新谱子：`.txt` 传到 `scores/`，并在 `scores/scores.txt` 里加一行文件名。
 
+## 手机版短号（v0.4.0 起）
+
+手机 App 的「短号加载谱子」用 `scores/codes.txt` 查短号：把 `.txt` 传到 `scores/` 并 push 后，`.github/workflows/score-codes.yml` 会自动运行 `tools/score_codes.py`，按曲名重新生成短号表。
+
+- 短号 = 曲名（文件名去掉 `.txt`）的 SHA-256 前 20 位，转成 4 位 Base32；字母表去掉了容易看混的 `0/O/1/I`。例如 `鸟之诗_前奏` → `K5G6`。
+- 不同曲目撞到同一个 4 位短号时，冲突项自动加长到 5 位（还不够就继续加长），手机端输入加长后的完整短号即可。
+- 手机只输入短号就能加载那一首，不需要改 `scores.txt`；如果想让所有手机自动同步，仍按上面把文件名加进 `scores/scores.txt`。
+- 想手动重算：`python3 tools/score_codes.py`（在仓库根目录运行）。手机源码仓的 `scripts/score_codes.py` 是同一份脚本。
+
 ## 命令行自检
 
 | 参数 | 作用 |
