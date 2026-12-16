@@ -1,6 +1,6 @@
-versionCode=10
-versionName=0.4.2
-apk=mobile/JianpuMobile-v0.4.2.apk
-sha256=5f8667aa69c7f9a8568c8a90fb75be5f9bfbbced950a72f3e5e856cee5d8e914
-size=103494
-notes=缩放直接收回小球；选曲与加载谱子合并；无障碍路径提示
+versionCode=11
+versionName=0.5.0
+apk=mobile/JianpuMobile-v0.5.0.apk
+sha256=693d1e6595f66bc065b88d063fbec668441917db4425cd72386ec7d19ad1c4c3
+size=107665
+notes=后台保活常驻通知；更新或被清理后重开 App 自动恢复无障碍（需一次 ADB 授权）；开机自检
