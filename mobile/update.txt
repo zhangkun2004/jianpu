@@ -1,6 +1,6 @@
-versionCode=9
-versionName=0.4.1
-apk=mobile/JianpuMobile-v0.4.1.apk
-sha256=9a215f0363cbeb1454a7aed6448173dfe914675e07fde5b3a8ff3c37617770c8
+versionCode=10
+versionName=0.4.2
+apk=mobile/JianpuMobile-v0.4.2.apk
+sha256=5f8667aa69c7f9a8568c8a90fb75be5f9bfbbced950a72f3e5e856cee5d8e914
 size=103494
-notes=无障碍掉线提醒；更新入口搬进公告；短号加载谱子
+notes=缩放直接收回小球；选曲与加载谱子合并；无障碍路径提示
