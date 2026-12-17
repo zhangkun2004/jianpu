@@ -4,10 +4,18 @@
 
 ## 下载
 
-- [最新正式版 v10.35 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.35/JianpuPlayer-10.35.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.35)
-- 从 v10.33 升级时，先停止演奏，打开「说明」并点击「检查更新」。点击「更新到 v10.35」，在弹窗中选择「立即更新到 v10.35」。
+- [最新正式版 v10.36 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.36/JianpuPlayer-10.36.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.36)
+- 使用 v10.35 或 v10.33 的用户请先停止演奏，打开「说明」→「检查更新」，点「更新到 v10.36」，再选择「立即更新到 v10.36」。
 - 首次安装请把程序放在可写的独立文件夹中。运行需要 Windows、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
 - [旧版 v10.33](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
+
+## v10.36 在《超自然行动组》中演奏（2026-12-18）
+
+1. 打开《超自然行动组》，进入游戏里的乐器面板。
+2. 回到演奏器，选择《花海》，或在「选曲」中输入 `MU96` 加载《鸟之诗》。
+3. 点底栏「竹笛试听」，选择游戏窗口，点击「启用游戏演奏」。切回游戏后，按 F8 开始或暂停，F9 停止，F10 急停。
+
+初次使用可跟着演奏页的截图引导操作。跳过后，点右上角「说明」→「新手引导」随时重看。
 
 ## v10.35 短号下载与新手引导（2026-12-18）
 
@@ -27,7 +35,7 @@
 
 升调、降调、半音分别对应鼠标左键、右键、中键。自动识别失败时可用 F7 标定。请勿同时运行多个版本。
 
-v10.35 只内置《花海》原谱，短号 S38H。下载或导入的曲谱保留在本机，也可以通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
+v10.36 只内置《花海》原谱，短号 S38H。下载或导入的曲谱保留在本机，也可以通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
 
 ## v10.31 按网页稿补齐控件与交互（2026-12-17）
 
