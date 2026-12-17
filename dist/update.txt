@@ -1,7 +1,7 @@
-version=10.29
-exe=JianpuPlayer-10.29.exe
-exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.29.exe
-exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.29.exe
-size=114688
-sha256=2f4d5fbc4fe04b2084234c71d8395b9134421b0371003526b2e04784669670c3
-notes=「快速选谱」新增收藏（收藏置顶）；悬浮条新增上一首/下一首和收藏按钮；短号加载照旧。
+version=10.30
+exe=JianpuPlayer-10.30.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.30.exe
+exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.30.exe
+size=590848
+sha256=a69f8eefbfb7378c189a4caac558aff42ca69439c3d03b52a7ef7e16e5ca549b
+notes=界面重做：演奏 / 外观 / 高级设置三页。新增主界面背景、悬浮窗背景、悬浮球头像（预设 + 上传图片 + 恢复默认）。短号加载、收藏、悬浮条上一首/下一首照旧。

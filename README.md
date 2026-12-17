@@ -4,10 +4,16 @@
 
 ## 下载
 
-- **最新 v10.29 单文件 EXE**：[JianpuPlayer-10.29.exe](https://github.com/zhangkun2004/jianpu/blob/main/dist/JianpuPlayer-10.29.exe)（114,688 字节；关闭旧版后替换旧 exe 即可）
+- **最新 v10.30 单文件 EXE**：[JianpuPlayer-10.30.exe](https://github.com/zhangkun2004/jianpu/blob/main/dist/JianpuPlayer-10.30.exe)（590,848 字节；关闭旧版后替换旧 exe 即可）
 - [v10.27 免安装 ZIP](https://github.com/zhangkun2004/jianpu/releases/download/v10.27/JianpuPlayer-10.27.zip) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.27)
 - 解压后双击 简谱自动演奏器.exe，先看包里的「开始看这里.txt」。
 - 第一次运行会在桌面放一个快捷方式，图标是 Q 版头像；升级后会自动刷新图标。
+
+## v10.30 三页新界面 + 个性化（2026-12-17）
+
+- 界面重做，分成三页：**演奏**（现在弹什么、怎么开始、选曲、手感、音区测试）、**外观**（主界面背景 / 悬浮窗背景 / 悬浮球头像）和**高级设置**（原来的速度、音区、输出方式、键位标定、曲谱文本、运行日志都在这里）。
+- 外观支持 6 套主界面背景、6 套悬浮窗背景、4 个悬浮球头像，也都可以上传自己的图片；点「恢复默认」一键回去。上传的图片只复制到 exe 同目录的 `外观\` 文件夹，不会联网上传。
+- 外观选择存在 `演奏器设置.txt`（`ui_bg` / `ui_bubble` / `ui_avatar` 等字段）。短号加载、收藏置顶、悬浮条上一首/下一首全部保留，高级设置里的原功能和快捷键都照旧。
 
 ## v10.29 收藏 + 上一首 / 下一首（2026-12-17）
 
