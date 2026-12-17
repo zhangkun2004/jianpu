@@ -1,7 +1,8 @@
-version=10.31
-exe=JianpuPlayer-10.31.exe
-exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.31.exe
-exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.31.exe
-size=607232
-sha256=12c1d072f9cad835e8eac9654926223f9b9015b00bf965136da5892663b16c22
-notes=按网页稿补齐控件：自绘圆角下拉、滑条、按钮、输入框；抠掉系统标题栏。外观页恢复可点的悬浮条预览；修复选曲下拉第一下点不开和滑条生硬的问题。
+version=10.32
+exe=JianpuPlayer-10.32.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.32.exe
+exe_url2=https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe?download=1
+exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.32.exe
+size=1814016
+sha256=a14f6e7c5e1d16d12b6eea9cf873b881ee94ccd8bde5481a17ede47955c60d19
+notes=新版演奏、外观和高级设置界面。默认竹笛试听，点击底栏「竹笛试听」选择游戏窗口并启用游戏演奏，切回游戏按 F8 开始。需 Windows、.NET Framework 4.8 和 Edge WebView2 运行时。保留旧设置和曲谱文件，其他 TXT 可手动导入。
