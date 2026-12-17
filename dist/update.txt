@@ -1,8 +1,8 @@
-version=10.37
-exe=JianpuPlayer-10.37.exe
-exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.37.exe
-exe_url2=https://github.com/zhangkun2004/jianpu/releases/download/v10.37/JianpuPlayer-10.37.exe?download=1
-exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.37.exe
-size=3114496
-sha256=76af76a84533ede07cf743d3caa97691b7d20fe31ead1559038be2eeaa6af7e8
-notes=在《超自然行动组》中打开乐器面板，点底栏「选择游戏窗口」并启用演奏，回到游戏按 F8 开始或暂停。可选「演奏一次」或「整首循环」。悬浮窗收起后保留悬浮球，右上角可直接查看新手引导。请先停止演奏再更新。
+version=10.38
+exe=JianpuPlayer-10.38.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.38.exe
+exe_url2=https://github.com/zhangkun2004/jianpu/releases/download/v10.38/JianpuPlayer-10.38.exe?download=1
+exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.38.exe
+size=3084288
+sha256=07954d0e6ec518d80f2ff29c24ac671ed59bdf8c66a3ca9eeba774e08167a4ec
+notes=选曲后点「开始演奏」或回到游戏按 F8，按预设键位立即起奏，取消选窗口和倒计时。按键会发给前台窗口，请确认游戏在前台。切换窗口自动停止，F9 停止，F10 急停。请先停止演奏再更新。

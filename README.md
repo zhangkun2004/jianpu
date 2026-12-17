@@ -4,26 +4,26 @@
 
 ## 下载
 
-- [最新正式版 v10.37 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.37/JianpuPlayer-10.37.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.37)
+- [最新正式版 v10.38 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.38/JianpuPlayer-10.38.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.38)
 - 首次安装请把程序放在可写的独立文件夹中。运行需要 Windows、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
-- 升级前请先停止演奏。在旧版「说明」里点「检查更新」，再选「更新到 v10.37」并确认。手动升级时先关闭旧版，把新版 EXE 放在原目录，保留 `JianpuData` 和 `_新版设置.txt`，即可继续使用已有曲谱、收藏和设置。
-- [旧版 v10.36](https://github.com/zhangkun2004/jianpu/releases/download/v10.36/JianpuPlayer-10.36.exe) · [旧版 v10.33](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
+- 升级前请先停止演奏。在旧版「说明」里点「检查更新」，再选「更新到 v10.38」并确认。手动升级时先关闭旧版，把新版 EXE 放在原目录，保留 `JianpuData` 和 `_新版设置.txt`，即可继续使用已有曲谱、收藏和设置。
+- [旧版 v10.37](https://github.com/zhangkun2004/jianpu/releases/download/v10.37/JianpuPlayer-10.37.exe) · [旧版 v10.36](https://github.com/zhangkun2004/jianpu/releases/download/v10.36/JianpuPlayer-10.36.exe) · [旧版 v10.33](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
 
-## v10.37 在《超自然行动组》中演奏（2026-12-18）
+## v10.38 选曲后直接演奏（2026-12-18）
 
-1. 打开《超自然行动组》，进入游戏里的乐器面板。
-2. 在演奏器里选曲。可以直接选《花海》，也可以输入短号 `MU96` 加载《鸟之诗》。
-3. 点底栏「选择游戏窗口」，选中游戏后点「启用游戏演奏」。首次使用可点「音区测试」，确认游戏里的低、中、高音依次响应。
-4. 回到游戏按 **F8** 开始或暂停，**F9** 停止，**F10** 急停。切离选中的游戏窗口会停止演奏。
+1. 在《超自然行动组》中打开乐器面板，直接切到演奏器选曲。
+2. 点「开始演奏」，主窗口会自动最小化，按预设键位立即起奏。也可以回到游戏按 **F8** 开始。
+3. **F8** 暂停或继续，**F9** 停止，**F10** 急停。演奏中切到其他窗口会自动停止。
 
-升调、降调、半音分别对应鼠标左键、右键和中键。需要手动标定时，在游戏设置里选择标定目标，回到游戏后把鼠标移到对应按钮上按 F7。请勿同时运行多个版本。
+**请确保游戏在前台。** 演奏器不识别游戏，按键会发给开始时的前台窗口。点按钮前请确认演奏器最小化后会回到游戏，避免误输入。请勿同时运行多个版本。
 
 ### 本次更新
 
-- 底栏保留「演奏一次」和「整首循环」。选「整首循环」后，每次演奏到曲尾都会从头开始。
-- 悬浮窗点「收起」会变成悬浮球，点头像就能展开。收起时演奏继续。
-- 新手引导移到主界面右上角。首次提示可以跳过，七页截图教程随时可重看。
-- 移除了本地试听、音量、混响、选段练习、随机播放和列表循环。保留看谱定位、切曲、调速和游戏内音区测试。
+- 取消窗口选择、手动启用和倒计时。主界面、悬浮窗和 F8 都可以直接开始，旧版保存的倒计时不再生效。
+- 普通音使用预设键位，可在「高级设置」中修改。升调、降调和半音分别使用鼠标左键、右键和中键。未标定时使用起奏时的鼠标位置。
+- 需要固定落点时，在「演奏设置」中选好标定目标并保存，回到游戏，把鼠标移到对应按钮上按 F7。
+
+首次使用建议先点「音区测试」，检查低、中、高音是否正常。此版本已通过模拟窗口测试，尚未在实际游戏中验证。
 
 ### 曲谱和演奏手感
 
