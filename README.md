@@ -4,6 +4,11 @@
 
 ## 下载
 
+- [**安卓版 v1.0.7 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.0.7.apk) · [更新说明](mobile/notice.txt) · [文件校验](mobile/update.txt)
+- 手机版点「收起」可缩回悬浮球，点右上角 × 可关闭悬浮窗并保留无障碍连接。重新打开演奏器再切回游戏，小球就会恢复。
+
+### Windows 版
+
 - [最新正式版 v10.38 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.38/JianpuPlayer-10.38.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.38)
 - 首次安装请把程序放在可写的独立文件夹中。运行需要 Windows、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
 - 升级前请先停止演奏。在旧版「说明」里点「检查更新」，再选「更新到 v10.38」并确认。手动升级时先关闭旧版，把新版 EXE 放在原目录，保留 `JianpuData` 和 `_新版设置.txt`，即可继续使用已有曲谱、收藏和设置。
