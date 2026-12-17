@@ -1,6 +1,6 @@
-versionCode=20
-versionName=1.0.6
-apk=mobile/JianpuMobile-v1.0.6.apk
-sha256=62d5aea8a7c850634f75b3278e6864c848cabaf3be534726311c19b4c2b76d24
-size=1088000
-notes=修：停止时不再误触游戏里的解绑（解除附身）按钮
+versionCode=24
+versionName=1.0.7
+apk=mobile/JianpuMobile-v1.0.7.apk
+sha256=bd99c8a85c320d131d034d527130a7deb76bf0f574f3ec720473e873e0b7ab71
+size=1100288
+notes=新增悬浮窗关闭键 ×，关闭后保留无障碍连接。点「收起」仍可缩回小球。回桌面后最近任务可能不显示演奏器，请从桌面图标重新打开。
