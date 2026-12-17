@@ -4,10 +4,16 @@
 
 ## 下载
 
-- [最新正式版 v10.33 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.33)
-- 使用 v10.32 时，先停止演奏，打开「说明」并点击「检查更新」。看到「更新到 v10.33」后，点击它并在弹窗中选择「立即更新到 v10.33」。
+- [最新正式版 v10.35 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.35/JianpuPlayer-10.35.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.35)
+- 从 v10.33 升级时，先停止演奏，打开「说明」并点击「检查更新」。点击「更新到 v10.35」，在弹窗中选择「立即更新到 v10.35」。
 - 首次安装请把程序放在可写的独立文件夹中。运行需要 Windows、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
-- [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
+- [旧版 v10.33](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
+
+## v10.35 短号下载与新手引导（2026-12-18）
+
+- **加载新谱**　到「选曲」输入 `MU96`，点击「加载」或按回车，即可载入《鸟之诗》。程序先查本地，缺少时联网下载并保存。输入 `XL520` 可补齐电脑版曲谱，已有曲目会自动跳过。点「曲库」查看已保存的曲谱。
+- **截图引导**　首次提示可以跳过。在「说明」→「新手引导」可随时重看七页教程，了解试听、短号、导入、选段循环、演奏手感、游戏演奏和悬浮窗。用左右方向键翻页，点图片放大，按 Esc 返回。无需联网。
+- **音符间隔**　向左调更连贯，向右调会更早松键，下一拍的开始时间保持不变。每首曲子单独记忆手动设置。点「恢复默认」会恢复原速，间隔优先采用曲谱中的 `@gap`，未指定时使用初始设置。
 
 ## v10.33 桌面悬浮窗（2026-12-18）
 
@@ -21,7 +27,7 @@
 
 升调、降调、半音分别对应鼠标左键、右键、中键。自动识别失败时可用 F7 标定。请勿同时运行多个版本。
 
-v10.33 只内置《花海》原谱，短号 S38H。已导入的曲谱保留在本机，可通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
+v10.35 只内置《花海》原谱，短号 S38H。下载或导入的曲谱保留在本机，也可以通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
 
 ## v10.31 按网页稿补齐控件与交互（2026-12-17）
 
