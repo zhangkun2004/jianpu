@@ -1,6 +1,6 @@
-versionCode=24
-versionName=1.0.7
-apk=mobile/JianpuMobile-v1.0.7.apk
-sha256=bd99c8a85c320d131d034d527130a7deb76bf0f574f3ec720473e873e0b7ab71
-size=1100288
-notes=新增悬浮窗关闭键 ×，关闭后保留无障碍连接。点「收起」仍可缩回小球。回桌面后最近任务可能不显示演奏器，请从桌面图标重新打开。
+versionCode=26
+versionName=1.0.8
+apk=mobile/JianpuMobile-v1.0.8.apk
+sha256=91d4c73c94c1338c16d246e58bd872a408d191276dc4a5973fdc1c01a1b2bed6
+size=1108480
+notes=改进室外和亮背景下的 17 键识别，重扫失败可预览并沿用上次位置。悬浮球支持贴边，意外消失时尝试恢复。演奏条消失会停止演奏，恢复后请手动播放。

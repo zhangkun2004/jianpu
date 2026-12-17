@@ -4,8 +4,8 @@
 
 ## 下载
 
-- [**安卓版 v1.0.7 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.0.7.apk) · [更新说明](mobile/notice.txt) · [文件校验](mobile/update.txt)
-- 手机版点「收起」可缩回悬浮球，点右上角 × 可关闭悬浮窗并保留无障碍连接。重新打开演奏器再切回游戏，小球就会恢复。
+- [**安卓版 v1.0.8 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.0.8.apk) · [更新说明](mobile/notice.txt) · [文件校验](mobile/update.txt)
+- 安卓版改进了亮背景下的琴键识别，重扫失败可预览上次位置。悬浮球可拖到左右边缘，意外消失时会尝试恢复。点 × 主动关闭后，重新打开演奏器再切回游戏即可恢复。
 
 ### Windows 版
 
