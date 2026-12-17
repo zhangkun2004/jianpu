@@ -1,6 +1,6 @@
-versionCode=18
-versionName=1.0.4
-apk=mobile/JianpuMobile-v1.0.4.apk
-sha256=13d1b88a61dd453a95cc4acf50ac8c3c7671b7eb11005fa7b42c2c96736a6e03
-size=1083904
-notes=演奏条自动避开琴键、可拖动续弹；亮背景也认得出琴键
+versionCode=19
+versionName=1.0.5
+apk=mobile/JianpuMobile-v1.0.5.apk
+sha256=a9ef26c74b92c7d681a1519e9fcc2def45da23bd20a99af16a2f50e79db9eda7
+size=1088000
+notes=演奏中手动操作自动让路（已暂停·点一下继续）；横屏掉头不重校
