@@ -4,10 +4,17 @@
 
 ## 下载
 
-- **最新 v10.31 单文件 EXE**：[JianpuPlayer-10.31.exe](https://github.com/zhangkun2004/jianpu/blob/main/dist/JianpuPlayer-10.31.exe)（607232 字节；关闭旧版后替换旧 exe 即可）
-- [v10.27 免安装 ZIP](https://github.com/zhangkun2004/jianpu/releases/download/v10.27/JianpuPlayer-10.27.zip) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.27)
-- 解压后双击 简谱自动演奏器.exe，先看包里的「开始看这里.txt」。
-- 第一次运行会在桌面放一个快捷方式，图标是 Q 版头像；升级后会自动刷新图标。
+- [最新正式版 v10.32 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.32)
+- v10.31 用户可通过软件的更新提示升级。需要 .NET Framework 4.8 和 Microsoft Edge WebView2 运行时。手动下载时请将程序放在可写目录中。
+- [旧版 v10.31](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.31.exe)
+
+## v10.32 使用说明
+
+默认使用竹笛试听。打开游戏乐器面板，点击底部「竹笛试听」，选择游戏窗口并启用游戏演奏。回到游戏后按 F8 开始或暂停，F9 停止，F10 急停。离开所选窗口会停止发键。
+
+升调、降调、半音分别对应鼠标左键、右键、中键。自动识别失败时可用 F7 标定。请勿同时运行多个版本。
+
+新版内置 5 首曲谱。原有曲谱和设置文件会保留，可通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
 
 ## v10.31 按网页稿补齐控件与交互（2026-12-17）
 
