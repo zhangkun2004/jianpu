@@ -5,4 +5,4 @@ exe_url2=https://github.com/zhangkun2004/jianpu/releases/download/v10.35/JianpuP
 exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.35.exe
 size=2812928
 sha256=38fed5160fe654e647d26038ba59a7cfeb0ecbee0d78051cfdb77efe5a5fccc4
-notes=恢复短号联网加载。输入 MU96 下载《鸟之诗》，XL520 补齐电脑版曲谱，已下载的曲谱可离线使用。新增 7 页截图引导，首次可跳过，在「说明」→「新手引导」中随时重看。曲库图标更清晰，音符间隔按曲目保存，调整松键时间不改变节拍。请先停止演奏再更新。
+notes=本工具用于在《超自然行动组》中自动演奏游戏里的乐器。请先在游戏中打开乐器面板，再选择游戏窗口，启用「游戏演奏」。恢复短号联网加载，输入 MU96 可下载《鸟之诗》。新增 7 页截图引导，可在「说明」→「新手引导」中重看。音符间隔按曲目保存。请先停止演奏再更新。
