@@ -1,6 +1,6 @@
-versionCode=19
-versionName=1.0.5
-apk=mobile/JianpuMobile-v1.0.5.apk
-sha256=a9ef26c74b92c7d681a1519e9fcc2def45da23bd20a99af16a2f50e79db9eda7
+versionCode=20
+versionName=1.0.6
+apk=mobile/JianpuMobile-v1.0.6.apk
+sha256=62d5aea8a7c850634f75b3278e6864c848cabaf3be534726311c19b4c2b76d24
 size=1088000
-notes=演奏中手动操作自动让路（已暂停·点一下继续）；横屏掉头不重校
+notes=修：停止时不再误触游戏里的解绑（解除附身）按钮
