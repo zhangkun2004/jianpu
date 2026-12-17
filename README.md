@@ -4,17 +4,24 @@
 
 ## 下载
 
-- [最新正式版 v10.32 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.32)
-- v10.31 用户可通过软件的更新提示升级。需要 .NET Framework 4.8 和 Microsoft Edge WebView2 运行时。手动下载时请将程序放在可写目录中。
-- [旧版 v10.31](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.31.exe)
+- [最新正式版 v10.33 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.33)
+- 使用 v10.32 时，先停止演奏，打开「说明」并点击「检查更新」。看到「更新到 v10.33」后，点击它并在弹窗中选择「立即更新到 v10.33」。
+- 首次安装请把程序放在可写的独立文件夹中。运行需要 Windows、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
+- [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
 
-## v10.32 使用说明
+## v10.33 桌面悬浮窗（2026-12-18）
+
+点击主界面右上角的「悬浮窗」，即可在小窗内选曲、收藏、调速、调整进度和试奏。点「设置」可更改播放方式和切歌行为。子页底部保留播放控制、停止和急停。按住空白处拖动，点「收起」变成悬浮球，点击头像展开。关闭悬浮窗后，已开始的演奏会继续。
+
+主界面「外观」页中的预览可以体验操作，不发声也不向游戏发送按键。在桌面悬浮窗中使用音区测试时，请先确认当前是「竹笛试听」还是「游戏演奏」。
+
+## 游戏演奏
 
 默认使用竹笛试听。打开游戏乐器面板，点击底部「竹笛试听」，选择游戏窗口并启用游戏演奏。回到游戏后按 F8 开始或暂停，F9 停止，F10 急停。离开所选窗口会停止发键。
 
 升调、降调、半音分别对应鼠标左键、右键、中键。自动识别失败时可用 F7 标定。请勿同时运行多个版本。
 
-新版内置 5 首曲谱。原有曲谱和设置文件会保留，可通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
+v10.33 只内置《花海》原谱，短号 S38H。已导入的曲谱保留在本机，可通过「导入曲谱」载入其他 TXT。新版设置和曲库数据保存在程序旁的 `_新版设置.txt` 和 `JianpuData` 中。点击「说明」可检查更新。
 
 ## v10.31 按网页稿补齐控件与交互（2026-12-17）
 
