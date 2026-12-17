@@ -1,7 +1,7 @@
-version=10.30
-exe=JianpuPlayer-10.30.exe
-exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.30.exe
-exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.30.exe
-size=590848
-sha256=a69f8eefbfb7378c189a4caac558aff42ca69439c3d03b52a7ef7e16e5ca549b
-notes=界面重做：演奏 / 外观 / 高级设置三页。新增主界面背景、悬浮窗背景、悬浮球头像（预设 + 上传图片 + 恢复默认）。短号加载、收藏、悬浮条上一首/下一首照旧。
+version=10.31
+exe=JianpuPlayer-10.31.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.31.exe
+exe_url2=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.31.exe
+size=607232
+sha256=12c1d072f9cad835e8eac9654926223f9b9015b00bf965136da5892663b16c22
+notes=按网页稿补齐控件：自绘圆角下拉、滑条、按钮、输入框；抠掉系统标题栏。外观页恢复可点的悬浮条预览；修复选曲下拉第一下点不开和滑条生硬的问题。
