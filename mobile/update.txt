@@ -1,6 +1,6 @@
-versionCode=26
-versionName=1.0.8
-apk=mobile/JianpuMobile-v1.0.8.apk
-sha256=91d4c73c94c1338c16d246e58bd872a408d191276dc4a5973fdc1c01a1b2bed6
-size=1108480
-notes=改进室外和亮背景下的 17 键识别，重扫失败可预览并沿用上次位置。悬浮球支持贴边，意外消失时尝试恢复。演奏条消失会停止演奏，恢复后请手动播放。
+versionCode=28
+versionName=1.0.9
+apk=mobile/JianpuMobile-v1.0.9.apk
+sha256=03fa0ed5babc14d29291150cc6442ab535d946ed44b1c0f7fce6111fe4b4f29d
+size=1116746
+notes=新版横屏主页可收藏曲目、微调速度、导入本地 TXT。演奏时保留完整悬浮窗，中间圆键暂停或继续，点曲名旁的红色「停止」立即结束。
