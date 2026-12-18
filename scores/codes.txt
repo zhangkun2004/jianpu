@@ -1,7 +1,11 @@
 # 简谱短号表（由 tools/score_codes.py 自动生成，请勿手改）
 # 格式：短号|曲谱文件名。把 .txt 传到 scores/ 并 push 后，GitHub Action 会自动更新本表。
+MLBY|囍_笛子版40秒起_手机版.txt
+6G6Z|囍_笛子版40秒起_电脑版.txt
 37NJ|小跳蛙_修改版_手机版.txt
 T6TM|小跳蛙_修改版_电脑版.txt
+A7YS|爱乐之城_雪地舞蹈版_手机版.txt
+6WRG|爱乐之城_雪地舞蹈版_电脑版.txt
 UJK6|生生世世爱_前奏_手机版.txt
 KZBV|生生世世爱_前奏_电脑版.txt
 M4RV|花海_原谱_手机版.txt
@@ -10,5 +14,7 @@ QMMB|荒_副歌_悠扬版_手机版.txt
 5BJH|荒_副歌_悠扬版_电脑版.txt
 W72X|譬如我_简谱_手机版.txt
 5UUS|譬如我_简谱_电脑版.txt
+P8QA|起风了_笛子版_手机版.txt
+YMY5|起风了_笛子版_电脑版.txt
 PVMB|鸟之诗_前奏_手机版.txt
 MU96|鸟之诗_前奏_电脑版.txt
