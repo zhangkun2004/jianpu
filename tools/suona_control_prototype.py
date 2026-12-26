@@ -218,6 +218,77 @@ class App:
                 self.sequence.delete('1.0', 'end'); self.sequence.insert('1.0', text)
             except (OSError, ValueError) as exc: self.status.set(f'未加载：{exc}')
 
+    def start_ab_test(self):
+        if self.busy(): return
+        if not self.adapters or not self.win:
+            self.status.set('当前环境只可预演，不能做真实游戏对照')
+            return
+        messagebox.showinfo('唢呐 A/B 对照', '点击确定后保持游戏前台。程序会先采样 12 秒人工竖直拖动，再自动发送一次 SendInput 对照。')
+        self.stop_event.clear(); owner=self.win.u.GetAncestor(self.root.winfo_id(),2)
+        if not owner or self.win.u.GetForegroundWindow()!=owner:
+            self.status.set('控制器不在前台，已取消对照测试'); return
+        now=time.monotonic()
+        req={'owner':owner,'score':None,'t0':now,'deadline':now+1.5,'f8':False,
+             'f8_down':False,'last':None,'hwnd':None,'wanted':None,'yielded':False,
+             'stage':'A/B 对照'}; req['mode']='ab'
+        self.pending=req
+        try:
+            req['wanted']=self.win.discover(self.adapters)
+            select_adapter(self.adapters,req['wanted'])
+            self.win.request_foreground(owner,req['wanted'])
+            self._write('A/B 对照 | 已核实游戏目标，等待前台确认')
+            self.advance(req)
+        except Exception as exc:
+            self.pending=None; self.refused(req['stage'],exc)
+
+    def launch_ab_test(self,ident,target,points,adapter,req):
+        self.status.set('A/B 对照进行中 · 先人工拖动，再 SendInput')
+        self.worker=threading.Thread(target=self._ab_test_worker,
+                                     args=(ident,target,points,adapter,req),daemon=True)
+        self.worker.start()
+
+    def _ab_test_worker(self,ident,target,points,adapter,req):
+        win=self.win
+        def observe():
+            win.check(target); return adapter.observe(win,target)
+        result={}
+        try:
+            self._write('A/B 人工阶段 | 现在用真实鼠标向上拖一格，采样 12 秒')
+            start=observe(); pointer_start=win.cursor(); rows=[]
+            deadline=time.monotonic()+12
+            while time.monotonic()<deadline:
+                state=observe(); rows.append((state.knob[1],win.cursor())); time.sleep(.02)
+            end=observe(); ys=[y for y,_ in rows]
+            result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
+                              'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
+                              'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
+            candidates=[(p[1],name,p) for name,p in start.points.items() if p[1]<start.knob[1]]
+            if not candidates: raise Stopped('当前游标没有可用的上方音位')
+            _,target_note,dest=max(candidates,key=lambda item:item[0])
+            win.check(target); original=win.cursor(); rows=[]
+            try:
+                win.system_move(target.screen(start.knob)); win.system_button(True); time.sleep(.08)
+                for _ in range(8):
+                    state=observe(); rows.append((state.knob[1],win.cursor())); time.sleep(.02)
+                win.system_drag_to(target.screen(dest),steps=8)
+                for _ in range(12):
+                    state=observe(); rows.append((state.knob[1],win.cursor())); time.sleep(.02)
+                end=observe(); ys=[y for y,_ in rows]
+            finally:
+                win.system_button(False); win.restore_cursor(original,target)
+            result['sendinput']={'target_note':target_note,'requested_start':start.knob,
+                                 'requested_dest':dest,'visual_start_y':rows[0][0] if rows else None,
+                                 'visual_end_y':end.knob[1],'visual_min_y':min(ys) if ys else None,
+                                 'visual_max_y':max(ys) if ys else None,'pointer_start':rows[0][1] if rows else None,
+                                 'pointer_end':win.cursor(),'samples':len(rows)}
+            self._write('A/B 结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
+            self.log_queue.put(('status','A/B 对照完成，请比较人工拖动和 SendInput 的游标与声音'))
+        except Exception as exc:
+            self._write('A/B 对照失败 | '+str(exc))
+            self.log_queue.put(('status','A/B 对照失败：'+str(exc)))
+        finally:
+            self.root.after(0,lambda:self.restore_visibility(req))
+
     def start(self, preview=False, *, from_game=False):
         if self.busy(): return
         self.drag_summary=''
@@ -307,9 +378,14 @@ class App:
                 if time.monotonic()>=req['cover_until']: raise
                 if req['last']!='cover': self._write('面板检查 | 等待本程序退场：'+str(exc)); req['last']='cover'
                 self.root.after(25,self.advance,req); return
-            win.check(target); resolve(req['score'],points,lambda p:None)
-            self._write(f'面板与音位通过 | 起奏准备耗时 {time.monotonic()-req["t0"]:.2f}s，准备执行（尚未投递）')
-            self.launch(req['score'],ident,target,points,adapter); self.pending=None
+            win.check(target)
+            if req.get('mode') == 'ab':
+                self._write(f'A/B 面板与音位通过 | 准备开始人工采样')
+                self.launch_ab_test(ident,target,points,adapter,req); self.pending=None
+            else:
+                resolve(req['score'],points,lambda p:None)
+                self._write(f'面板与音位通过 | 起奏准备耗时 {time.monotonic()-req["t0"]:.2f}s，准备执行（尚未投递）')
+                self.launch(req['score'],ident,target,points,adapter); self.pending=None
         except Exception as exc:
             self.pending=None
             self.refused(req['stage'],exc,req.get('geometry'),req.get('expected'))
