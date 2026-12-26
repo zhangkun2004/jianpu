@@ -251,14 +251,26 @@ class App:
         win=self.win
         def observe():
             win.check(target); return adapter.observe(win,target)
+        def observe_retry(timeout=3.0):
+            deadline=time.monotonic()+timeout; last=None
+            while time.monotonic()<deadline:
+                try: return observe()
+                except Exception as exc:
+                    last=exc; time.sleep(.05)
+            raise last or Stopped('轨区暂时无法识别')
+        def observe_now():
+            try: return observe()
+            except Exception: return None
         result={}
         try:
             self._write('A/B 人工阶段 | 现在用真实鼠标向上拖一格，采样 12 秒')
-            start=observe(); pointer_start=win.cursor(); rows=[]
+            start=observe_retry(); pointer_start=win.cursor(); rows=[]
             deadline=time.monotonic()+12
             while time.monotonic()<deadline:
-                state=observe(); rows.append((state.knob[1],win.cursor())); time.sleep(.02)
-            end=observe(); ys=[y for y,_ in rows]
+                state=observe_now()
+                if state is not None: rows.append((state.knob[1],win.cursor()))
+                time.sleep(.02)
+            end=observe_retry(); ys=[y for y,_ in rows]
             result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
                               'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
                               'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
@@ -269,11 +281,15 @@ class App:
             try:
                 win.system_move(target.screen(start.knob)); win.system_button(True); time.sleep(.08)
                 for _ in range(8):
-                    state=observe(); rows.append((state.knob[1],win.cursor())); time.sleep(.02)
+                    state=observe_now()
+                    if state is not None: rows.append((state.knob[1],win.cursor()))
+                    time.sleep(.02)
                 win.system_drag_to(target.screen(dest),steps=8)
                 for _ in range(12):
-                    state=observe(); rows.append((state.knob[1],win.cursor())); time.sleep(.02)
-                end=observe(); ys=[y for y,_ in rows]
+                    state=observe_now()
+                    if state is not None: rows.append((state.knob[1],win.cursor()))
+                    time.sleep(.02)
+                end=observe_retry(); ys=[y for y,_ in rows]
             finally:
                 win.system_button(False); win.restore_cursor(original,target)
             result['sendinput']={'target_note':target_note,'requested_start':start.knob,
