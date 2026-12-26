@@ -516,6 +516,21 @@ class NativeEvidence:
     def system_button(self, down):
         self._send_input(MOUSEEVENTF_LEFTDOWN if down else MOUSEEVENTF_LEFTUP)
 
+    def system_drag_to(self, point, steps=8):
+        """Move the held pointer in small relative steps, like a real drag."""
+        current=self.cursor()
+        dx,dy=point[0]-current[0],point[1]-current[1]
+        if abs(dx)>1:
+            raise Stopped('唢呐轨道只允许竖直相对移动，拒绝横向输入')
+        steps=max(1,min(int(steps),32))
+        for i in range(1,steps+1):
+            prev=round(dy*(i-1)/steps)
+            now=round(dy*i/steps)
+            self._send_input(MOUSEEVENTF_MOVE,0,now-prev)
+        end=self.cursor()
+        if abs(end[1]-point[1])>2:
+            raise Stopped(f'虚拟鼠标移动未到达目标 y={point[1]}，实测 y={end[1]}')
+
     def restore_cursor(self, point, root):
         if point and self.foreground_is(root):
             self.system_move(point)
@@ -625,7 +640,7 @@ class SystemRailMouse(RailMouse):
             guard()
             with self.gate:
                 self.cancelled()
-                self.win.system_move(self._vertical_screen(endpoint))
+                self.win.system_drag_to(self._vertical_screen(endpoint))
                 self.held=endpoint; self.moved_at=time.monotonic(); self.sent[1]+=1
             self._trace_posted('MOVE',endpoint,self.moved_at)
 
