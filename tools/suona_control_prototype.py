@@ -448,7 +448,8 @@ def main():
         for n in score.notes:
             print(f'{n.where} {n.pitch or "休止"}: {n.beats:g} 拍 / {n.beats * 60 / score.bpm:g} 秒')
         return
-    if sys.argv[1:] not in ([], ['--test-panel']): sys.exit('用法：无参数 | --preview 曲谱.txt | --test-panel')
+    if sys.argv[1:] not in ([], ['--test-panel'], ['--single-note']):
+        sys.exit('用法：无参数 | --preview 曲谱.txt | --test-panel | --single-note')
     live_available = False
     if sys.platform == 'win32':
         # 先于 Tk 启用逐屏 DPI，不能保证物理像素时仅开放预演。
@@ -460,8 +461,14 @@ def main():
             u.AreDpiAwarenessContextsEqual.argtypes = (ctypes.c_void_p, ctypes.c_void_p)
             live_available = bool(u.AreDpiAwarenessContextsEqual(u.GetThreadDpiAwarenessContext(), pmv2))
     root = tk.Tk()
-    if sys.argv[1:]: build_test_panel(root)
-    else: App(root, live_available)
+    if sys.argv[1:] == ['--test-panel']:
+        build_test_panel(root)
+    else:
+        app=App(root, live_available)
+        if sys.argv[1:] == ['--single-note']:
+            app.sequence.delete('1.0','end')
+            app.sequence.insert('1.0','@bpm=60\\n1')
+            app.status.set('单音测试已就绪：只会尝试控制中音 1。确认游戏唢呐面板已打开后再点“开始演奏”。')
     root.mainloop()
 
 
