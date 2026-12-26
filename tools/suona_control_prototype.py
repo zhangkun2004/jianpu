@@ -22,7 +22,7 @@ from pathlib import Path
 from suona_score import Stopped, parse, perform, resolve
 from suona_follow import RailTrace
 
-from suona_window import ControllerCover, NativeEvidence, WindowMouse, RailMouse, GAME_ADAPTERS, UNSUPPORTED, select_adapter
+from suona_window import ControllerCover, NativeEvidence, WindowMouse, RailMouse, SystemRailMouse, GAME_ADAPTERS, UNSUPPORTED, select_adapter
 
 
 @dataclass(frozen=True)
@@ -379,8 +379,11 @@ class App:
         def stop_check():
             if self.stop_event.is_set() or (win and win.u.GetAsyncKeyState(0x7B) & 0x8001):
                 raise Stopped('用户停止 / F12')
-        mouse = (RailMouse(win,ident,pre_down,self.action_gate,stop_check,trace,
-                           evidence=lambda ep: win.endpoint_evidence(target,ep))
+        mouse_class = SystemRailMouse if rail and getattr(adapter,'input_mode','postmessage') == 'system' else RailMouse
+        if rail:
+            self._write('执行输入链路 | '+('真实虚拟鼠标（SendInput）' if mouse_class is SystemRailMouse else '窗口消息（PostMessageW）'))
+        mouse = (mouse_class(win,ident,pre_down,self.action_gate,stop_check,trace,
+                             evidence=lambda ep: win.endpoint_evidence(target,ep))
                  if rail else WindowMouse(win,ident,pre_down))
         def guard():
             stop_check()
