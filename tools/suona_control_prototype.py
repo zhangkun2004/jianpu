@@ -449,11 +449,12 @@ def main():
             print(f'{n.where} {n.pitch or "休止"}: {n.beats:g} 拍 / {n.beats * 60 / score.bpm:g} 秒')
         return
     single_modes = {
-        '--single-note': '@bpm=60\\n1',
-        '--single-note-up': "@bpm=60\\n1'",
-        '--single-note-down': '@bpm=60\\n1,',
+        '--single-note': '@bpm=60\n1',
+        '--single-note-up': "@bpm=60\n1'",
+        '--single-note-down': '@bpm=60\n1,',
     }
-    if sys.argv[1:] not in ([], ['--test-panel'], *([ [mode] for mode in single_modes ])):
+    single_args=tuple([mode] for mode in single_modes)
+    if sys.argv[1:] not in ([], ['--test-panel'], *single_args):
         sys.exit('用法：无参数 | --preview 曲谱.txt | --test-panel | --single-note | --single-note-up | --single-note-down')
     live_available = False
     if sys.platform == 'win32':
@@ -470,7 +471,7 @@ def main():
         build_test_panel(root)
     else:
         app=App(root, live_available)
-        if sys.argv[1:2] in ([mode] for mode in single_modes):
+        if sys.argv[1:] in single_args:
             mode=sys.argv[1]
             app.sequence.delete('1.0','end')
             app.sequence.insert('1.0',single_modes[mode])
