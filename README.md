@@ -25,11 +25,22 @@
 $py = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
 & $py -B tools/suona_control_prototype.py
 & $py -B tools/suona_control_prototype.py --preview tools/examples/suona_short.txt
+& $py -B tools/suona_control_prototype.py --single-note
 & $py -B -m unittest discover -s tools -p 'test_suona*.py' -v
 # 如需仅对比窗口消息链路，可在启动前设置：$env:SUONA_INPUT_MODE = 'postmessage'
 ```
 
 本机快捷方式所用 Python 3.13 已装 NumPy。启用竖轨不需要 FFmpeg；它只用于开发者读取授权录像。见[开发记录](开发进度与问题.md)区分原片、私有消息窗口和实机发声的证据。
+
+### 真实游戏单音测试
+
+1. 先启动游戏并打开唢呐面板，确认人工按住左键拖动能发声。
+2. 从命令行运行 `& $py -B tools/suona_control_prototype.py --single-note`。
+3. 确认状态栏显示“单音测试已就绪”，再点“开始演奏”。
+4. 只观察一个中音 `1` 的按下、保持和释放。先看日志是否出现“真实虚拟鼠标（SendInput）”，再听游戏里的唢呐声。
+5. 测试时不要切换窗口。F12 或“停止”只用于急停。
+
+本测试只验证一个音的游戏控制和发声。游标移动、SendInput 返回成功、日志计数都不能单独算通过。若没有游戏声音，记录日志中的第一个失败阶段，不要继续跑整首谱。
 
 此前一次普通 `unittest discover` 在 Python/Tk 测试收尾时触发过进程级 `Tcl_AsyncDelete`，这不是断言失败；本轮测试在真实 Tk 夹具销毁后由主测试线程显式收集 Tcl 对象，用 `-B` 连续复跑三次均正常，若再次出现该中止，按开发记录中的组合命令复跑并记录完整结果。
 
