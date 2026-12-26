@@ -237,6 +237,18 @@ class NativeEvidence:
                 l,t=target.box[:2]; owned_layer,known_overlay,identity=self._occlusion_identity(target,hwnd,rect)
                 if owned_layer:
                     return True
+                # Unity may expose a visible render/input layer in the same
+                # process whose owner metadata does not point back to the main
+                # window. Treat GA_ROOT==target as a game-owned layer only after
+                # every detector sample still hits the verified game tree.
+                same_process_target_layer = bool(
+                    pid and pid.value == target.pid and root == target.hwnd)
+                if same_process_target_layer and sample_points:
+                    passed,proof=self._overlay_clickthrough(target,sample_points)
+                    if passed: return True
+                    reason=(f'{area}被同进程游戏层遮挡，且未证明轨区点击仍归属游戏，交叠客户区 '
+                            f'x=[{x0-l},{x1-l}) y=[{y0-t},{y1-t})；{identity}；{proof}')
+                    own=self.controller_window(hwnd); return False
                 if known_overlay:
                     passed,proof=self._overlay_clickthrough(target,sample_points)
                     if passed: return True
