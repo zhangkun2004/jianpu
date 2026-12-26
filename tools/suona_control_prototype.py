@@ -467,7 +467,7 @@ def main():
         app=App(root, live_available)
         if sys.argv[1:] == ['--single-note']:
             app.sequence.delete('1.0','end')
-            app.sequence.insert('1.0','@bpm=60\\n1')
+            app.sequence.insert('1.0','@bpm=60\n1')
             app.status.set('单音测试已就绪：只会尝试控制中音 1。确认游戏唢呐面板已打开后再点“开始演奏”。')
     root.mainloop()
 
