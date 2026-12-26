@@ -602,8 +602,13 @@ class SystemRailMouse(RailMouse):
             with self.gate:
                 self.cancelled()
                 if self.saved_cursor is None: self.saved_cursor=self.win.cursor()
-                self.win.system_move(self.win.endpoint_screen(knob))
-                self.win.system_button(True)
+                try:
+                    self.win.system_move(self.win.endpoint_screen(knob))
+                    self.win.system_button(True)
+                except Exception:
+                    self.win.restore_cursor(self.saved_cursor,self.ident)
+                    self.saved_cursor=None
+                    raise
                 self.held=knob; self.sent[0]+=1
             self._trace_posted('DOWN',knob,time.monotonic())
         if self.held != endpoint:
