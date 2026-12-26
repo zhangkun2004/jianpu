@@ -617,6 +617,7 @@ class SystemRailMouse(RailMouse):
                 except Exception:
                     self.win.restore_cursor(self.saved_cursor,self.ident)
                     self.saved_cursor=None
+                    self.rail_x=None
                     raise
                 self.held=knob; self.sent[0]+=1
             self._trace_posted('DOWN',knob,time.monotonic())
