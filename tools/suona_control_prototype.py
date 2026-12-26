@@ -338,7 +338,8 @@ class App:
                     if mouse.sent[0] or time.monotonic()>=cover_until: raise
                     if not waiting: self._write('执行前复核 | 本程序退场中，尚未投递：'+str(exc)); waiting=True
                     self.stop_event.wait(.025); stop_check(); win.check(target)
-        trace=RailTrace(target,endpoints,self._write,root_identity=ident) if rail else None
+        trace=RailTrace(target,endpoints,self._write,root_identity=ident,
+                        transport=getattr(adapter,'input_mode','postmessage')) if rail else None
         def instances():
             nonlocal next_instances
             win.unique(ident); next_instances = time.monotonic() + .25
