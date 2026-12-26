@@ -94,6 +94,23 @@ class RailTests(unittest.TestCase):
         n.shcore.GetDpiForMonitor.side_effect=dpi(96); self.assertTrue(n.dpi_safe(22))
         n.shcore.GetDpiForMonitor.side_effect=dpi(144); self.assertFalse(n.dpi_safe(22))
 
+    def test_same_process_root_layer_requires_and_accepts_clickthrough_proof(self):
+        n=sw.NativeEvidence(); n.u=Mock(); n.dwm=Mock(); n.shcore=Mock(); n.enum_cb=lambda fn:fn
+        t=ui.Target(22,123,'fixture',(100,100,640,360),96,(0,0,1000,1000))
+        n.u.IsIconic.return_value=False; n.u.IsWindowVisible.return_value=True; n.dwm.DwmGetWindowAttribute.return_value=1
+        n.u.EnumWindows.side_effect=lambda cb,_:[cb(h,0) for h in (11,22)] and 1
+        n.u.GetWindowRect.side_effect=lambda h,p:(setattr(p._obj,'left',540) or setattr(p._obj,'top',200) or setattr(p._obj,'right',550) or setattr(p._obj,'bottom',210) or 1)
+        n.u.GetWindowThreadProcessId.side_effect=lambda h,p:(setattr(p._obj,'value',123) or 1)
+        n.u.GetClassNameW.side_effect=lambda h,b,size:(setattr(b,'value','UnityChild') or 10)
+        n.u.GetWindowTextW.side_effect=lambda h,b,size:(setattr(b,'value','') or 0)
+        n.u.GetWindow.return_value=0
+        n.u.GetAncestor.side_effect=lambda h,which:22 if which in (2,3) else 0
+        n.point=lambda target,screen:target.hwnd
+        n.clear_rail(t,(430,50),(490,250),sample_points=((440,100),))
+        n.point=lambda target,screen:11
+        with self.assertRaisesRegex(Stopped,'同进程游戏层遮挡'):
+            n.clear_rail(t,(430,50),(490,250),sample_points=((440,100),))
+
     def test_known_capture_overlay_requires_clickthrough_proof(self):
         n=sw.NativeEvidence(); n.u=Mock(); n.dwm=Mock(); n.enum_cb=lambda fn:fn
         t=ui.Target(22,123,'fixture',(100,100,640,360),96,(0,0,1000,1000))
