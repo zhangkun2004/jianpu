@@ -241,13 +241,13 @@ class App:
         except Exception as exc:
             self.pending=None; self.refused(req['stage'],exc)
 
-    def launch_ab_test(self,ident,target,points,adapter,req):
+    def launch_ab_test(self,ident,target,points,adapter,req,initial_state=None):
         self.status.set('A/B 对照进行中 · 先人工拖动，再 SendInput')
         self.worker=threading.Thread(target=self._ab_test_worker,
-                                     args=(ident,target,points,adapter,req),daemon=True)
+                                     args=(ident,target,points,adapter,req,initial_state),daemon=True)
         self.worker.start()
 
-    def _ab_test_worker(self,ident,target,points,adapter,req):
+    def _ab_test_worker(self,ident,target,points,adapter,req,initial_state=None):
         win=self.win
         def observe():
             win.check(target); return adapter.observe(win,target)
@@ -264,13 +264,19 @@ class App:
         result={}
         try:
             self._write('A/B 人工阶段 | 现在用真实鼠标向上拖一格，采样 12 秒')
-            start=observe_retry(); pointer_start=win.cursor(); rows=[]
+            try: start=observe_retry()
+            except Exception:
+                if initial_state is None: raise
+                start=initial_state
+            pointer_start=win.cursor(); rows=[]
             deadline=time.monotonic()+12
             while time.monotonic()<deadline:
                 state=observe_now()
                 if state is not None: rows.append((state.knob[1],win.cursor()))
                 time.sleep(.02)
-            end=observe_retry(); ys=[y for y,_ in rows]
+            try: end=observe_retry(.5)
+            except Exception: end=start
+            ys=[y for y,_ in rows]
             result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
                               'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
                               'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
@@ -289,7 +295,9 @@ class App:
                     state=observe_now()
                     if state is not None: rows.append((state.knob[1],win.cursor()))
                     time.sleep(.02)
-                end=observe_retry(); ys=[y for y,_ in rows]
+                try: end=observe_retry(.5)
+                except Exception: end=start
+                ys=[y for y,_ in rows]
             finally:
                 win.system_button(False); win.restore_cursor(original,target)
             result['sendinput']={'target_note':target_note,'requested_start':start.knob,
@@ -397,7 +405,9 @@ class App:
             win.check(target)
             if req.get('mode') == 'ab':
                 self._write(f'A/B 面板与音位通过 | 准备开始人工采样')
-                self.launch_ab_test(ident,target,points,adapter,req); self.pending=None
+                initial_state=adapter.observe(win,target)
+                points=initial_state.points
+                self.launch_ab_test(ident,target,points,adapter,req,initial_state); self.pending=None
             else:
                 resolve(req['score'],points,lambda p:None)
                 self._write(f'面板与音位通过 | 起奏准备耗时 {time.monotonic()-req["t0"]:.2f}s，准备执行（尚未投递）')
