@@ -1,4 +1,4 @@
-"""公开 Win32 客户区消息、唯一进程与控件布局；不操作系统指针。"""
+"""公开 Win32 客户区消息、唯一进程与控件布局；支持受保护的真实鼠标输入。"""
 import ctypes as C
 from ctypes import wintypes as W
 import os
