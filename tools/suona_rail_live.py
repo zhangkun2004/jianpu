@@ -1,4 +1,4 @@
-"""One-click PC rail adapter. No global input, recording/player targeting or user profiles."""
+"""One-click PC rail adapter. Uses protected real mouse input on the verified game foreground."""
 import ctypes as C
 from ctypes import wintypes as W
 from dataclasses import dataclass
@@ -101,6 +101,7 @@ class RailState:
 
 class RailAdapter:
     rail_drag=True
+    input_mode='system'
     discovery_image=GAME_IMAGE
 
     def matches(self,ident):
