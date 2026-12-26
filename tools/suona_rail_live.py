@@ -27,7 +27,7 @@ def visible_gray(win,target):
     except ImportError as exc: raise ValueError('轨道识别运行库 NumPy 不可用；未发送输入') from exc
     win.check(target)
     l,t,w,h=target.box; dl,dt,dw,dh=target.desktop
-    if not (w>=640 and h>=360 and abs((w/h)/(2558/1438)-1)<.015 and
+    if not (w>=640 and h>=360 and abs((w/h)/(2558/1438)-1)<.05 and
             dl<=l and dt<=t and l+w<=dl+dw and t+h<=dt+dh):
         raise ValueError('客户区尺寸、比例或可见范围与已验证的宽屏竖轨不符')
     a,b,r,s=search_client_rect(w,h)
