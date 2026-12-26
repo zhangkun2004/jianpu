@@ -3,6 +3,7 @@ import ctypes as C
 from ctypes import wintypes as W
 from dataclasses import dataclass
 import ntpath
+import os
 import time
 
 
@@ -101,7 +102,7 @@ class RailState:
 
 class RailAdapter:
     rail_drag=True
-    input_mode='system'
+    input_mode=os.environ.get('SUONA_INPUT_MODE','system').casefold()
     discovery_image=GAME_IMAGE
 
     def matches(self,ident):
