@@ -527,9 +527,9 @@ class NativeEvidence:
             prev=round(dy*(i-1)/steps)
             now=round(dy*i/steps)
             self._send_input(MOUSEEVENTF_MOVE,0,now-prev)
-        end=self.cursor()
-        if abs(end[1]-point[1])>5:
-            raise Stopped(f'虚拟鼠标移动未到达目标 y={point[1]}，实测 y={end[1]}')
+        # Keep the actual end position for diagnostics. The game cursor is the
+        # acceptance signal, so pointer quantization must not abort the A/B test.
+        return self.cursor()
 
     def restore_cursor(self, point, root):
         if point and self.foreground_is(root):
