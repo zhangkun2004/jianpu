@@ -10,6 +10,8 @@ import json
 import ctypes
 import sys
 import time
+import tkinter as tk
+from tkinter import messagebox
 from pathlib import Path
 
 from suona_control_prototype import Windows
@@ -25,6 +27,13 @@ def observe(win, adapter, target):
     return adapter.observe(win, target)
 
 def collect_drag(win, adapter, target, *, wait_timeout=60.0):
+    root=tk.Tk(); root.withdraw()
+    try:
+        messagebox.showinfo('唢呐 A/B 对照', '请点击确定后切回游戏，在竖轨上用真实鼠标按住当前游标，向上拖到相邻刻度后松开。', parent=root)
+    finally:
+        root.destroy()
+    while button_down(win):
+        time.sleep(.01)
     print('请在游戏竖轨中按住当前游标，向上拖到相邻刻度后松开。')
     deadline=time.monotonic()+wait_timeout
     while not button_down(win):
