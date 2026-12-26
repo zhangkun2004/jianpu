@@ -223,7 +223,8 @@ class App:
         if not self.adapters or not self.win:
             self.status.set('当前环境只可预演，不能做真实游戏对照')
             return
-        messagebox.showinfo('唢呐 A/B 对照', '点击确定后保持游戏前台。程序会先采样 12 秒人工竖直拖动，再自动发送一次 SendInput 对照。')
+        self.status.set('A/B 对照将隐藏控制器，请保持游戏前台并准备竖直拖动')
+        self._write('A/B 对照 | 点击后不会弹窗，控制器隐藏后立即开始 12 秒人工采样')
         self.stop_event.clear(); owner=self.win.u.GetAncestor(self.root.winfo_id(),2)
         if not owner or self.win.u.GetForegroundWindow()!=owner:
             self.status.set('控制器不在前台，已取消对照测试'); return
