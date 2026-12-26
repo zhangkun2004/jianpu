@@ -62,6 +62,18 @@ class RailTests(unittest.TestCase):
         win.system_button.assert_any_call(True); win.system_button.assert_any_call(False)
         win.restore_cursor.assert_called_once_with((7,8),ident)
 
+    def test_system_mouse_rejects_horizontal_move(self):
+        ident=sw.Identity(10,11,12,13,'game.exe','UnityWndClass')
+        ep1=(ident,0x00200010); ep2=(ident,0x00400020)
+        win=Mock()
+        win.endpoint_screen.side_effect=lambda ep:(100,200) if ep==ep1 else (120,300)
+        win.cursor.return_value=(7,8); win.foreground_is.return_value=True
+        mouse=sw.SystemRailMouse(win,ident,lambda:ep1,threading.RLock(),lambda:None)
+        mouse.press(ep1,lambda:None)
+        with self.assertRaisesRegex(Stopped,'竖直移动'):
+            mouse.press(ep2,lambda:None)
+        mouse.release()
+
     def test_cancel_between_down_and_first_drag_releases_only(self):
         stopped=threading.Event(); trace=[]
         def check():
