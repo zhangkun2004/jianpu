@@ -222,7 +222,8 @@ class NativeEvidence:
                 f'目标拥有层={"是" if owned_layer else "否"} '
                 f'已知录制覆盖层={"是" if known_overlay else "否"} '
                 f'控制器进程={"是" if self.controller_window(hwnd) else "否"}')
-        return owned_layer, known_overlay, detail
+        same_process_target_layer=bool(same_pid and root==target.hwnd)
+        return owned_layer, known_overlay, detail, same_process_target_layer
 
     def _target_hit(self,target,hwnd):
         if hwnd==target.hwnd: return True
@@ -260,15 +261,13 @@ class NativeEvidence:
             x0,y0=max(left,rect.left),max(top,rect.top)
             x1,y1=min(right+1,rect.right),min(bottom+1,rect.bottom)
             if x0<x1 and y0<y1:
-                l,t=target.box[:2]; owned_layer,known_overlay,identity=self._occlusion_identity(target,hwnd,rect)
+                l,t=target.box[:2]; owned_layer,known_overlay,identity,same_process_target_layer=self._occlusion_identity(target,hwnd,rect)
                 if owned_layer:
                     return True
                 # Unity may expose a visible render/input layer in the same
                 # process whose owner metadata does not point back to the main
                 # window. Treat GA_ROOT==target as a game-owned layer only after
                 # every detector sample still hits the verified game tree.
-                same_process_target_layer = bool(
-                    pid and pid.value == target.pid and root == target.hwnd)
                 if same_process_target_layer and sample_points:
                     passed,proof=self._overlay_clickthrough(target,sample_points)
                     if passed: return True
