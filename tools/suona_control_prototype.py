@@ -368,8 +368,18 @@ class App:
             for point, ep in endpoints.items():
                 if win.endpoint(target, point) != ep:
                     raise Stopped('接收控件或客户区坐标已变化，已停止')
-            if any(win.u.GetAsyncKeyState(k) & 0x8000 for k in (1, 2, 4, 5, 6, 16, 17, 18, 91, 92)):
-                raise Stopped('请先松开鼠标按键和修饰键')
+            # Check physical mouse buttons only before the first synthetic
+            # press. After SendInput releases its own button, Windows can keep
+            # the asynchronous button state high for the next scheduling tick.
+            # Rechecking it before every note falsely stops a valid legato run.
+            keys = (16, 17, 18, 91, 92)  # Shift/Ctrl/Alt/Win always remain unsafe
+            if not mouse.sent[0]:
+                keys = (1, 2, 4, 5, 6, *keys)
+            names = {1:'鼠标左键',2:'鼠标右键',4:'鼠标中键',5:'鼠标X1',6:'鼠标X2',
+                     16:'Shift',17:'Ctrl',18:'Alt',91:'左Win',92:'右Win'}
+            pressed = [names[k] for k in keys if win.u.GetAsyncKeyState(k) & 0x8000]
+            if pressed:
+                raise Stopped('请先松开鼠标按键和修饰键（检测到：'+ '、'.join(pressed) +'）')
             if rail:
                 trace.grab=state.knob
                 grab=win.endpoint(target,state.knob)
