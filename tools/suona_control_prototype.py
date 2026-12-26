@@ -448,8 +448,13 @@ def main():
         for n in score.notes:
             print(f'{n.where} {n.pitch or "休止"}: {n.beats:g} 拍 / {n.beats * 60 / score.bpm:g} 秒')
         return
-    if sys.argv[1:] not in ([], ['--test-panel'], ['--single-note']):
-        sys.exit('用法：无参数 | --preview 曲谱.txt | --test-panel | --single-note')
+    single_modes = {
+        '--single-note': '@bpm=60\\n1',
+        '--single-note-up': "@bpm=60\\n1'",
+        '--single-note-down': '@bpm=60\\n1,',
+    }
+    if sys.argv[1:] not in ([], ['--test-panel'], *([ [mode] for mode in single_modes ])):
+        sys.exit('用法：无参数 | --preview 曲谱.txt | --test-panel | --single-note | --single-note-up | --single-note-down')
     live_available = False
     if sys.platform == 'win32':
         # 先于 Tk 启用逐屏 DPI，不能保证物理像素时仅开放预演。
@@ -465,10 +470,12 @@ def main():
         build_test_panel(root)
     else:
         app=App(root, live_available)
-        if sys.argv[1:] == ['--single-note']:
+        if sys.argv[1:2] in ([mode] for mode in single_modes):
+            mode=sys.argv[1]
             app.sequence.delete('1.0','end')
-            app.sequence.insert('1.0','@bpm=60\n1')
-            app.status.set('单音测试已就绪：只会尝试控制中音 1。确认游戏唢呐面板已打开后再点“开始演奏”。')
+            app.sequence.insert('1.0',single_modes[mode])
+            label={'--single-note':'中音 1','--single-note-up':'上移升音 1\'','--single-note-down':'下移降音 1,'}[mode]
+            app.status.set(f'单音测试已就绪：只会尝试{label}。确认游戏唢呐面板已打开后再点“开始演奏”。')
     root.mainloop()
 
 
