@@ -26,6 +26,7 @@ $py = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
 & $py -B tools/suona_control_prototype.py
 & $py -B tools/suona_control_prototype.py --preview tools/examples/suona_short.txt
 & $py -B -m unittest discover -s tools -p 'test_suona*.py' -v
+# 如需仅对比窗口消息链路，可在启动前设置：$env:SUONA_INPUT_MODE = 'postmessage'
 ```
 
 本机快捷方式所用 Python 3.13 已装 NumPy。启用竖轨不需要 FFmpeg；它只用于开发者读取授权录像。见[开发记录](开发进度与问题.md)区分原片、私有消息窗口和实机发声的证据。
