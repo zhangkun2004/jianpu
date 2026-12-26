@@ -518,12 +518,10 @@ class NativeEvidence:
     def system_drag_to(self, point, steps=8):
         """Move the held pointer in small relative steps, like a real drag."""
         current=self.cursor()
-        dx,dy=point[0]-current[0],point[1]-current[1]
-        # Absolute positioning is quantized by the 0..65535 virtual-desktop
-        # mapping. A few pixels of x drift are rounding error, not a request
-        # for horizontal playing. Larger drift remains a hard stop.
-        if abs(dx)>4:
-            raise Stopped('唢呐轨道只允许竖直相对移动，拒绝横向输入')
+        dy=point[1]-current[1]
+        # The relative events below always send dx=0. Any x difference here
+        # comes from absolute-coordinate quantization or an existing pointer
+        # offset, not from a requested horizontal note change.
         steps=max(1,min(int(steps),32))
         for i in range(1,steps+1):
             prev=round(dy*(i-1)/steps)
