@@ -592,6 +592,15 @@ class SystemRailMouse(RailMouse):
     def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None):
         super().__init__(win,ident,pre_down,gate,cancelled,trace,evidence)
         self.saved_cursor=None
+        self.rail_x=None
+
+    def _vertical_screen(self, endpoint):
+        x,y=self.win.endpoint_screen(endpoint)
+        if self.rail_x is None:
+            self.rail_x=x
+        elif abs(x-self.rail_x)>1:
+            raise Stopped('唢呐轨道只允许竖直移动，拒绝横向输入')
+        return self.rail_x,y
 
     def press(self,endpoint,guard):
         knob=self.pre_down()
@@ -603,7 +612,7 @@ class SystemRailMouse(RailMouse):
                 self.cancelled()
                 if self.saved_cursor is None: self.saved_cursor=self.win.cursor()
                 try:
-                    self.win.system_move(self.win.endpoint_screen(knob))
+                    self.win.system_move(self._vertical_screen(knob))
                     self.win.system_button(True)
                 except Exception:
                     self.win.restore_cursor(self.saved_cursor,self.ident)
@@ -615,7 +624,7 @@ class SystemRailMouse(RailMouse):
             guard()
             with self.gate:
                 self.cancelled()
-                self.win.system_move(self.win.endpoint_screen(endpoint))
+                self.win.system_move(self._vertical_screen(endpoint))
                 self.held=endpoint; self.moved_at=time.monotonic(); self.sent[1]+=1
             self._trace_posted('MOVE',endpoint,self.moved_at)
 
@@ -632,3 +641,4 @@ class SystemRailMouse(RailMouse):
                 self._trace_posted('UP',last,time.monotonic())
                 self.win.restore_cursor(self.saved_cursor,self.ident)
                 self.saved_cursor=None
+                self.rail_x=None
