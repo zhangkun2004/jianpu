@@ -34,9 +34,9 @@ class RingProbe:
 
 class RailTrace:
     """Bounded, in-memory measurements; no retries or input from this class."""
-    def __init__(self,target,endpoints,write,*,root_identity=None):
+    def __init__(self,target,endpoints,write,*,root_identity=None,transport='postmessage'):
         self.target=target; self.endpoints=endpoints; self.write=write; self.probe=RingProbe()
-        self.root_identity=root_identity; self.last_requested=None
+        self.root_identity=root_identity; self.transport=transport; self.last_requested=None
         self.t0=time.monotonic(); self.last=None; self.move=None; self.moves=0; self.last_report=None
         self.down=None; self.first_report=None; self.last_up=None; self.grab=None; self.recv_dpi={}; self.last_held_time=None; self.thread_capture='未知'
         self.actions=deque(maxlen=64)
@@ -75,17 +75,18 @@ class RailTrace:
                             f'接收客户区=({lp&65535},{(lp>>16)&65535})')
         self.last_requested=None if kind=='UP' else dest
         stamp=f'+{(when-self.t0)*1000:.0f}ms'
+        sent_label='已发送系统输入' if self.transport=='system' else '已入队'
         if kind=='UP':
-            self.seal(); self.last_up=f'{stamp} 最近成功 UP wParam=0 已入队 | {recv}（释放位置非游标读数）'; self.last_held_time=None; return
+            self.seal(); self.last_up=f'{stamp} 最近成功 UP wParam=0 {sent_label} | {recv}（释放位置非游标读数）'; self.last_held_time=None; return
         start=self.last[2] if self.last else None
         if kind=='DOWN':
             self.last_held_time=when
             if self.down is None:
-                self.down=f'{stamp} DOWN wParam=1 已入队 | 起奏实测游标(游戏客户区)={self.grab} | {recv} | 发送前线程Capture={self.thread_capture}'; self.write(self.down)
+                self.down=f'{stamp} DOWN wParam=1 {sent_label} | 起奏实测游标(游戏客户区)={self.grab} | {recv} | 发送前线程Capture={self.thread_capture}'; self.write(self.down)
             return
         self.seal(); self.moves+=1
         self.move=dict(index=self.moves,when=when,start=start,dest=dest,count=0,seen=0,near=0,lo=float('inf'),hi=-float('inf'),head=[],tail=deque(maxlen=2),
-                       command=f'{stamp} MOVE #{self.moves} MK_LBUTTON=1 已入队 | 距上条按住消息 {(when-self.last_held_time)*1000:.0f}ms | 起点实测={start} → 请求(游戏客户区)={dest} | {recv} | 发送前线程Capture={self.thread_capture}')
+                       command=f'{stamp} MOVE #{self.moves} MK_LBUTTON=1 {sent_label} | 距上条按住消息 {(when-self.last_held_time)*1000:.0f}ms | 起点实测={start} → 请求(游戏客户区)={dest} | {recv} | 发送前线程Capture={self.thread_capture}')
         self.last_held_time=when
         if self.moves==1: self.write(self.move['command'])
 
