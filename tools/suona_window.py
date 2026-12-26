@@ -18,6 +18,28 @@ GAME_ADAPTERS = (RailAdapter(),)
 UNSUPPORTED = '当前没有适配的游戏窗口，仅可预演。'
 KNOWN_CAPTURE_OVERLAY_CLASSES = frozenset(('DT','CEF-OSC-WIDGET','XamlWindow'))
 
+MOUSEEVENTF_MOVE = 0x0001
+MOUSEEVENTF_LEFTDOWN = 0x0002
+MOUSEEVENTF_LEFTUP = 0x0004
+MOUSEEVENTF_ABSOLUTE = 0x8000
+MOUSEEVENTF_VIRTUALDESK = 0x4000
+
+
+class MouseInput(C.Structure):
+    _fields_ = [
+        ('dx', C.c_long), ('dy', C.c_long), ('mouseData', W.DWORD),
+        ('dwFlags', W.DWORD), ('time', W.DWORD), ('dwExtraInfo', C.c_size_t),
+    ]
+
+
+class InputUnion(C.Union):
+    _fields_ = [('mi', MouseInput)]
+
+
+class InputEvent(C.Structure):
+    _anonymous_ = ('data',)
+    _fields_ = [('type', W.DWORD), ('data', InputUnion)]
+
 
 def select_adapter(adapters, identity):
     matches = [a for a in adapters if a.matches(identity)]
@@ -119,6 +141,10 @@ class NativeEvidence:
         api(self.u, 'GetClassNameW', C.c_int, W.HWND, W.LPWSTR, C.c_int)
         api(self.u, 'GetWindowTextW', C.c_int, W.HWND, W.LPWSTR, C.c_int)
         api(self.u, 'PostMessageW', W.BOOL, W.HWND, W.UINT, W.WPARAM, W.LPARAM)
+        api(self.u, 'GetForegroundWindow', W.HWND)
+        api(self.u, 'GetCursorPos', W.BOOL, C.POINTER(W.POINT))
+        api(self.u, 'GetSystemMetrics', C.c_int, C.c_int)
+        api(self.u, 'SendInput', W.UINT, W.UINT, C.POINTER(InputEvent), C.c_int)
         api(self.u, 'GetWindowDpiAwarenessContext', C.c_void_p, W.HWND)
         api(self.u, 'GetAwarenessFromDpiAwarenessContext', C.c_int, C.c_void_p)
         self.enum_cb = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
@@ -452,6 +478,48 @@ class NativeEvidence:
         if before_post: before_post()
         if not self.u.PostMessageW(obj.hwnd,0x200,1,lp): raise OSError(f'目标拒绝左键拖动消息（Win32={C.get_last_error()}）')
 
+    def endpoint_screen(self, endpoint):
+        obj,lp=endpoint
+        pos=W.POINT(lp & 65535, (lp >> 16) & 65535)
+        if not self.u.ClientToScreen(obj.hwnd,C.byref(pos)):
+            raise OSError('无法把音位转换为屏幕坐标')
+        return pos.x,pos.y
+
+    def foreground_is(self, root):
+        hwnd = root.hwnd if hasattr(root,'hwnd') else int(root)
+        return self.u.GetForegroundWindow() == hwnd
+
+    def cursor(self):
+        pos=W.POINT()
+        if not self.u.GetCursorPos(C.byref(pos)):
+            raise OSError('无法读取系统指针位置')
+        return pos.x,pos.y
+
+    def _send_input(self, flags, x=0, y=0):
+        event=InputEvent()
+        event.type=0
+        event.mi.dx=int(x); event.mi.dy=int(y); event.mi.mouseData=0
+        event.mi.dwFlags=flags; event.mi.time=0; event.mi.dwExtraInfo=0
+        sent=self.u.SendInput(1,C.byref(event),C.sizeof(InputEvent))
+        if sent != 1:
+            raise OSError(f'虚拟鼠标输入被系统拒绝（Win32={C.get_last_error()}）')
+
+    def system_move(self, point):
+        x,y=point
+        left=self.u.GetSystemMetrics(76); top=self.u.GetSystemMetrics(77)
+        width=self.u.GetSystemMetrics(78); height=self.u.GetSystemMetrics(79)
+        if width <= 1 or height <= 1 or not (left <= x < left+width and top <= y < top+height):
+            raise ValueError('目标屏幕坐标不在虚拟桌面范围内')
+        ax=round((x-left)*65535/(width-1)); ay=round((y-top)*65535/(height-1))
+        self._send_input(MOUSEEVENTF_MOVE|MOUSEEVENTF_ABSOLUTE|MOUSEEVENTF_VIRTUALDESK,ax,ay)
+
+    def system_button(self, down):
+        self._send_input(MOUSEEVENTF_LEFTDOWN if down else MOUSEEVENTF_LEFTUP)
+
+    def restore_cursor(self, point, root):
+        if point and self.foreground_is(root):
+            self.system_move(point)
+
 
 class WindowMouse:
     def __init__(self, win, ident, pre_down):
@@ -517,3 +585,45 @@ class RailMouse(WindowMouse):
             return dpi if isinstance(dpi,int) and dpi > 0 else None
         except Exception:
             return None
+
+
+class SystemRailMouse(RailMouse):
+    """Real system mouse path for the verified foreground game only."""
+    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None):
+        super().__init__(win,ident,pre_down,gate,cancelled,trace,evidence)
+        self.saved_cursor=None
+
+    def press(self,endpoint,guard):
+        knob=self.pre_down()
+        if endpoint[0] != knob[0] or (self.held and self.held[0] != endpoint[0]):
+            raise Stopped('游标和目标音不属于同一接收窗口')
+        if self.held is None:
+            guard()
+            with self.gate:
+                self.cancelled()
+                if self.saved_cursor is None: self.saved_cursor=self.win.cursor()
+                self.win.system_move(self.win.endpoint_screen(knob))
+                self.win.system_button(True)
+                self.held=knob; self.sent[0]+=1
+            self._trace_posted('DOWN',knob,time.monotonic())
+        if self.held != endpoint:
+            guard()
+            with self.gate:
+                self.cancelled()
+                self.win.system_move(self.win.endpoint_screen(endpoint))
+                self.held=endpoint; self.moved_at=time.monotonic(); self.sent[1]+=1
+            self._trace_posted('MOVE',endpoint,self.moved_at)
+
+    def release(self,guard=None):
+        last=self.held
+        try:
+            if last is not None and guard: guard()
+        finally:
+            if last is not None:
+                with self.gate:
+                    self.win.system_button(False)
+                    self.sent[2]+=1
+                    self.held=None; self.moved_at=0
+                self._trace_posted('UP',last,time.monotonic())
+                self.win.restore_cursor(self.saved_cursor,self.ident)
+                self.saved_cursor=None
