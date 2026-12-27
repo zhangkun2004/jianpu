@@ -407,20 +407,29 @@ class App:
                 req['geometry']=f'前台身份通过 | 客户区 {target.box[2]}×{target.box[3]}，DPI {target.dpi}，标题'+('非空' if target.title else '为空（不影响身份校验）')
                 self._write(req['geometry'])
             req['hwnd'],req['identity']=fg,ident
+            ab_mode=str(req.get('mode','')).startswith('ab_')
+            ab_initial_state=None
+            if ab_mode and not req['yielded'] and req['last']!='cover':
+                req['stage']='面板与音位'
+                ab_initial_state=adapter.observe(win,target)
+                points=ab_initial_state.points
+                req['ab_initial_state']=ab_initial_state
+                self._write('输入测试 | 前置轨道已确认，准备隐藏控制器')
             if not req['yielded'] or req['last']=='cover':
                 req['stage']='控制器退场'; self.hide_visibility(req)
                 win.check(target)
             req['stage']='面板与音位'
-            try: points=adapter.layout(win,target)
-            except ControllerCover as exc:
-                req['cover_reason']=str(exc)
-                if time.monotonic()>=req['cover_until']: raise
-                if req['last']!='cover': self._write('面板检查 | 等待本程序退场：'+str(exc)); req['last']='cover'
-                self.root.after(25,self.advance,req); return
+            if not (ab_mode and ab_initial_state is not None):
+                try: points=adapter.layout(win,target)
+                except ControllerCover as exc:
+                    req['cover_reason']=str(exc)
+                    if time.monotonic()>=req['cover_until']: raise
+                    if req['last']!='cover': self._write('面板检查 | 等待本程序退场：'+str(exc)); req['last']='cover'
+                    self.root.after(25,self.advance,req); return
             win.check(target)
             if str(req.get('mode','')).startswith('ab_'):
                 self._write(f'A/B 面板与音位通过 | 准备开始人工采样')
-                initial_state=adapter.observe(win,target)
+                initial_state=req.get('ab_initial_state') or adapter.observe(win,target)
                 points=initial_state.points
                 self.launch_ab_test(ident,target,points,adapter,req,initial_state); self.pending=None
             else:
