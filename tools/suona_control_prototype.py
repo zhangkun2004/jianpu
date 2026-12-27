@@ -286,12 +286,12 @@ class App:
             _,target_note,dest=max(candidates,key=lambda item:item[0])
             win.check(target); original=win.cursor(); rows=[]
             try:
-                win.system_move(target.screen(start.knob)); win.system_button(True); time.sleep(.08)
-                for _ in range(8):
+                win.system_move(target.screen(start.knob)); win.system_button(True); time.sleep(.04)
+                for _ in range(4):
                     state=observe_now()
                     if state is not None: rows.append((state.knob[1],win.cursor()))
-                    time.sleep(.02)
-                win.system_drag_to(target.screen(dest),steps=8)
+                    time.sleep(.01)
+                win.system_drag_to(target.screen(dest),step_px=3,interval=.01)
                 for _ in range(12):
                     state=observe_now()
                     if state is not None: rows.append((state.knob[1],win.cursor()))
