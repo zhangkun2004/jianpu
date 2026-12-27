@@ -411,7 +411,14 @@ class App:
             ab_initial_state=None
             if ab_mode and not req['yielded'] and req['last']!='cover':
                 req['stage']='面板与音位'
-                ab_initial_state=adapter.observe(win,target)
+                ab_deadline=time.monotonic()+3.0; ab_last=None
+                while time.monotonic()<ab_deadline:
+                    try:
+                        ab_initial_state=adapter.observe(win,target); break
+                    except Exception as exc:
+                        ab_last=exc; time.sleep(.05)
+                if ab_initial_state is None:
+                    raise ab_last or Stopped('输入测试前置轨道暂时无法识别')
                 points=ab_initial_state.points
                 req['ab_initial_state']=ab_initial_state
                 self._write('输入测试 | 前置轨道已确认，准备隐藏控制器')
