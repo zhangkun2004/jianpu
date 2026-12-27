@@ -58,7 +58,7 @@ class RailTests(unittest.TestCase):
         mouse.release()
         self.assertEqual(mouse.sent,[1,1,1])
         self.assertEqual(win.system_move.call_args_list[0].args,((100,200),))
-        self.assertEqual(win.system_move.call_args_list[1].args,((100,300),))
+        win.system_drag_to.assert_called_once_with((100,300),step_px=3,interval=.01)
         win.system_button.assert_any_call(True); win.system_button.assert_any_call(False)
         win.restore_cursor.assert_called_once_with((7,8),ident)
 
