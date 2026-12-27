@@ -218,38 +218,46 @@ class App:
                 self.sequence.delete('1.0', 'end'); self.sequence.insert('1.0', text)
             except (OSError, ValueError) as exc: self.status.set(f'未加载：{exc}')
 
-    def start_ab_test(self):
+    def start_manual_test(self): self.start_input_test('manual')
+
+    def start_sendinput_test(self): self.start_input_test('sendinput')
+
+    def start_input_test(self, mode):
         if self.busy(): return
         if not self.adapters or not self.win:
-            self.status.set('当前环境只可预演，不能做真实游戏对照')
+            self.status.set('当前环境只可预演，不能做真实游戏测试')
             return
-        self.status.set('A/B 对照将隐藏控制器，请保持游戏前台并准备竖直拖动')
-        self._write('A/B 对照 | 点击后不会弹窗，控制器隐藏后立即开始 12 秒人工采样')
+        label='人工鼠标测试' if mode=='manual' else 'SendInput测试'
+        self.status.set(label+'将隐藏控制器，请保持游戏前台')
+        self._write(label+' | 点击后不弹窗，控制器隐藏后开始测试')
         self.stop_event.clear(); owner=self.win.u.GetAncestor(self.root.winfo_id(),2)
         if not owner or self.win.u.GetForegroundWindow()!=owner:
-            self.status.set('控制器不在前台，已取消对照测试'); return
+            self.status.set('控制器不在前台，已取消测试'); return
         now=time.monotonic()
         req={'owner':owner,'score':None,'t0':now,'deadline':now+1.5,'f8':False,
              'f8_down':False,'last':None,'hwnd':None,'wanted':None,'yielded':False,
-             'stage':'A/B 对照'}; req['mode']='ab'
+             'stage':label,'mode':'ab_'+mode}
         self.pending=req
         try:
             req['wanted']=self.win.discover(self.adapters)
             select_adapter(self.adapters,req['wanted'])
             self.win.request_foreground(owner,req['wanted'])
-            self._write('A/B 对照 | 已核实游戏目标，等待前台确认')
+            self._write(label+' | 已核实游戏目标，等待前台确认')
             self.advance(req)
         except Exception as exc:
             self.pending=None; self.refused(req['stage'],exc)
 
     def launch_ab_test(self,ident,target,points,adapter,req,initial_state=None):
-        self.status.set('A/B 对照进行中 · 先人工拖动，再 SendInput')
+        mode=req.get('mode','ab_compare')
+        label='人工鼠标测试' if mode=='ab_manual' else 'SendInput测试' if mode=='ab_sendinput' else 'A/B对照'
+        self.status.set(label+'进行中')
         self.worker=threading.Thread(target=self._ab_test_worker,
                                      args=(ident,target,points,adapter,req,initial_state),daemon=True)
         self.worker.start()
 
     def _ab_test_worker(self,ident,target,points,adapter,req,initial_state=None):
         win=self.win
+        mode=req.get('mode','ab_compare')
         def observe():
             win.check(target); return adapter.observe(win,target)
         def observe_retry(timeout=3.0):
@@ -264,23 +272,29 @@ class App:
             except Exception: return None
         result={}
         try:
-            self._write('A/B 人工阶段 | 现在用真实鼠标向上拖一格，采样 12 秒')
-            try: start=observe_retry()
-            except Exception:
-                if initial_state is None: raise
-                start=initial_state
-            pointer_start=win.cursor(); rows=[]
-            deadline=time.monotonic()+12
-            while time.monotonic()<deadline:
-                state=observe_now()
-                if state is not None: rows.append((state.knob[1],win.cursor()))
-                time.sleep(.02)
-            try: end=observe_retry(.5)
-            except Exception: end=start
-            ys=[y for y,_ in rows]
-            result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
-                              'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
-                              'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
+            if mode in ('ab_manual','ab_compare'):
+                self._write('人工鼠标阶段 | 现在用真实鼠标向上拖一格，采样 12 秒')
+                try: start=observe_retry()
+                except Exception:
+                    if initial_state is None: raise
+                    start=initial_state
+                pointer_start=win.cursor(); rows=[]
+                deadline=time.monotonic()+12
+                while time.monotonic()<deadline:
+                    state=observe_now()
+                    if state is not None: rows.append((state.knob[1],win.cursor()))
+                    time.sleep(.02)
+                try: end=observe_retry(.5)
+                except Exception: end=start
+                ys=[y for y,_ in rows]
+                result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
+                                  'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
+                                  'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
+            else:
+                try: start=observe_retry()
+                except Exception:
+                    if initial_state is None: raise
+                    start=initial_state
             candidates=[(p[1],name,p) for name,p in start.points.items() if p[1]<start.knob[1]]
             if not candidates: raise Stopped('当前游标没有可用的上方音位')
             _,target_note,dest=max(candidates,key=lambda item:item[0])
@@ -306,11 +320,11 @@ class App:
                                  'visual_end_y':end.knob[1],'visual_min_y':min(ys) if ys else None,
                                  'visual_max_y':max(ys) if ys else None,'pointer_start':rows[0][1] if rows else None,
                                  'pointer_end':win.cursor(),'samples':len(rows)}
-            self._write('A/B 结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
-            self.log_queue.put(('status','A/B 对照完成，请比较人工拖动和 SendInput 的游标与声音'))
+            self._write('输入测试结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
+            self.log_queue.put(('status','输入测试完成，请听游戏声音并查看游标数据'))
         except Exception as exc:
-            self._write('A/B 对照失败 | '+str(exc))
-            self.log_queue.put(('status','A/B 对照失败：'+str(exc)))
+            self._write('输入测试失败 | '+str(exc))
+            self.log_queue.put(('status','输入测试失败：'+str(exc)))
         finally:
             self.root.after(0,lambda:self.restore_visibility(req))
 
@@ -404,7 +418,7 @@ class App:
                 if req['last']!='cover': self._write('面板检查 | 等待本程序退场：'+str(exc)); req['last']='cover'
                 self.root.after(25,self.advance,req); return
             win.check(target)
-            if req.get('mode') == 'ab':
+            if str(req.get('mode','')).startswith('ab_'):
                 self._write(f'A/B 面板与音位通过 | 准备开始人工采样')
                 initial_state=adapter.observe(win,target)
                 points=initial_state.points
