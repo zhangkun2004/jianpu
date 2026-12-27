@@ -515,18 +515,21 @@ class NativeEvidence:
     def system_button(self, down):
         self._send_input(MOUSEEVENTF_LEFTDOWN if down else MOUSEEVENTF_LEFTUP)
 
-    def system_drag_to(self, point, steps=8):
-        """Move the held pointer in small relative steps, like a real drag."""
+    def system_drag_to(self, point, step_px=3, interval=.01):
+        """Move the held pointer with timed small relative vertical steps."""
         current=self.cursor()
         dy=point[1]-current[1]
         # The relative events below always send dx=0. Any x difference here
         # comes from absolute-coordinate quantization or an existing pointer
         # offset, not from a requested horizontal note change.
-        steps=max(1,min(int(steps),32))
-        for i in range(1,steps+1):
-            prev=round(dy*(i-1)/steps)
-            now=round(dy*i/steps)
-            self._send_input(MOUSEEVENTF_MOVE,0,now-prev)
+        step=max(2,min(int(step_px),4))
+        direction=1 if dy>=0 else -1
+        remaining=abs(dy)
+        while remaining:
+            amount=min(step,remaining)*direction
+            self._send_input(MOUSEEVENTF_MOVE,0,amount)
+            remaining-=abs(amount)
+            if remaining: time.sleep(interval)
         # Keep the actual end position for diagnostics. The game cursor is the
         # acceptance signal, so pointer quantization must not abort the A/B test.
         return self.cursor()
@@ -629,6 +632,7 @@ class SystemRailMouse(RailMouse):
                 try:
                     self.win.system_move(self._vertical_screen(knob))
                     self.win.system_button(True)
+                    time.sleep(.04)
                 except Exception:
                     self.win.restore_cursor(self.saved_cursor,self.ident)
                     self.saved_cursor=None
@@ -640,7 +644,7 @@ class SystemRailMouse(RailMouse):
             guard()
             with self.gate:
                 self.cancelled()
-                self.win.system_drag_to(self._vertical_screen(endpoint))
+                self.win.system_drag_to(self._vertical_screen(endpoint),step_px=3,interval=.01)
                 self.held=endpoint; self.moved_at=time.monotonic(); self.sent[1]+=1
             self._trace_posted('MOVE',endpoint,self.moved_at)
 
