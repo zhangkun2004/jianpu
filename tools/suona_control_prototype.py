@@ -295,9 +295,14 @@ class App:
                 except Exception:
                     if initial_state is None: raise
                     start=initial_state
-            candidates=[(p[1],name,p) for name,p in start.points.items() if p[1]<start.knob[1]]
-            if not candidates: raise Stopped('当前游标没有可用的上方音位')
-            _,target_note,dest=max(candidates,key=lambda item:item[0])
+            above=[(p[1],name,p) for name,p in start.points.items() if p[1]<start.knob[1]]
+            below=[(p[1],name,p) for name,p in start.points.items() if p[1]>start.knob[1]]
+            if above:
+                _,target_note,dest=max(above,key=lambda item:item[0]); direction='上移'
+            elif below:
+                _,target_note,dest=min(below,key=lambda item:item[0]); direction='下移'
+            else:
+                raise Stopped('当前游标没有可用的相邻音位')
             win.check(target); original=win.cursor(); rows=[]
             try:
                 win.system_move(target.screen(start.knob)); win.system_button(True); time.sleep(.04)
@@ -315,7 +320,7 @@ class App:
                 ys=[y for y,_ in rows]
             finally:
                 win.system_button(False); win.restore_cursor(original,target)
-            result['sendinput']={'target_note':target_note,'requested_start':start.knob,
+            result['sendinput']={'direction':direction,'target_note':target_note,'requested_start':start.knob,
                                  'requested_dest':dest,'visual_start_y':rows[0][0] if rows else None,
                                  'visual_end_y':end.knob[1],'visual_min_y':min(ys) if ys else None,
                                  'visual_max_y':max(ys) if ys else None,'pointer_start':rows[0][1] if rows else None,
