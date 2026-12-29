@@ -19,6 +19,20 @@ class Score:
     bpm: int
     notes: tuple
 
+# The rail has one continuous axis. The center 1 is the octave boundary.
+# Every pitch above it is the up-tone direction. Every pitch below it is the
+# down-tone direction. There is no separate natural-tone zone.
+UP_PITCHES = ("1'", 7, 6, 5, 4, 3, 2)
+REFERENCE_PITCH = 1
+DOWN_PITCHES = ('7,', '6,', '5,', '4,', '3,', '2,', '1,')
+
+
+def pitch_zone(pitch):
+    if pitch in UP_PITCHES: return 'up'
+    if pitch == REFERENCE_PITCH: return 'boundary'
+    if pitch in DOWN_PITCHES: return 'down'
+    raise ValueError(f'不在唢呐竖轨的15个音位内：{pitch}')
+
 
 def parse(text):
     bpm, notes, seen_bpm = 120, [], False
