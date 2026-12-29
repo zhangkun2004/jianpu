@@ -555,6 +555,7 @@ class App:
             mouse_kwargs={'evidence':lambda ep: win.endpoint_evidence(target,ep)}
             if mouse_class is SystemRailMouse:
                 mouse_kwargs['observe_knob']=lambda: observe().knob
+                mouse_kwargs['diagnostic']=lambda text: self._write(text)
             mouse=mouse_class(win,ident,pre_down,self.action_gate,stop_check,trace,**mouse_kwargs)
         else:
             mouse=WindowMouse(win,ident,pre_down)
