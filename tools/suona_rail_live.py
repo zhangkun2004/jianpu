@@ -102,6 +102,7 @@ class RailState:
 
 class RailAdapter:
     rail_drag=True
+    window_class='UnityWndClass'
     input_mode=os.environ.get('SUONA_INPUT_MODE','system').casefold()
     discovery_image=GAME_IMAGE
 
