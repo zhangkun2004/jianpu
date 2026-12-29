@@ -6,7 +6,7 @@ from unittest.mock import Mock
 ROOT=Path(__file__).parent
 sys.path.insert(0,str(ROOT))
 from suona_score import parse, perform, resolve, pitch_zone
-from suona_rail_live import PITCH_ORDER
+from suona_rail_live import PITCH_ORDER, align_rows_to_knob
 from suona_window import Identity, SystemRailMouse
 
 
@@ -79,6 +79,15 @@ def test_suona_pitch_order_keeps_measured_unequal_rows():
     assert any(b-a != rows[1]-rows[0] for a,b in zip(rows,rows[1:]))
 
 
+def test_suona_knob_alignment_preserves_unequal_gaps():
+    rows=(62,69,84,98,113,120,135,150,157,172,187,201,209,223,238)
+    aligned=align_rows_to_knob(rows,61)
+    assert aligned[5] == 119
+    assert aligned[12] == 208
+    assert [b-a for a,b in zip(aligned,aligned[1:])] == [b-a for a,b in zip(rows,rows[1:])]
+    assert align_rows_to_knob(rows,300) == rows
+
+
 if __name__ == '__main__':
     test_system_mouse_press_move_release()
     test_score_timing_has_no_skipped_notes()
@@ -86,5 +95,6 @@ if __name__ == '__main__':
     test_suona_two_direction_zones()
     test_suona_octave_markers_are_distinct()
     test_suona_pitch_order_keeps_measured_unequal_rows()
+    test_suona_knob_alignment_preserves_unequal_gaps()
     print('internal regression ok')
 
