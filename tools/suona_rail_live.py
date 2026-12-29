@@ -10,6 +10,13 @@ import time
 # Exact user-supplied settings screenshot, not a title substring or basename search.
 GAME_IMAGE = ntpath.normcase(r'D:\超自然\preternatural\preternatural.exe')
 
+# The screenshot shows one measured vertical rail, top to bottom. The two
+# occurrences of the same digit are different pitches and must never collapse
+# into one dictionary key. Coordinates are filled from the detected `rows`
+# array below, so the unequal gaps in the screenshot are preserved.
+PITCH_ORDER = ("1'", 7, 6, 5, 4, 3, 2, 1,
+               '7,', '6,', '5,', '4,', '3,', '2,', '1,')
+
 
 class BitmapHeader(C.Structure):
     _fields_ = [('size', W.DWORD), ('width', W.LONG), ('height', W.LONG), ('planes', W.WORD),
@@ -104,6 +111,7 @@ class RailAdapter:
     rail_drag=True
     window_class='UnityWndClass'
     input_mode=os.environ.get('SUONA_INPUT_MODE','system').casefold()
+    input_gain=1.6
     discovery_image=GAME_IMAGE
 
     def matches(self,ident):
@@ -144,8 +152,9 @@ class RailAdapter:
             if probe: probe.missing(begin,end)
             raise
         if probe: probe.observe(gray,rail,begin,end)
-        # Top to bottom: high 1, 7..1, low 7..1. Middle 1 ~524 Hz in the clip.
-        notes=("1'",7,6,5,4,3,2,1,'7,','6,','5,','4,','3,','2,','1,')
-        return RailState({n:client(x,y) for n,y in zip(notes,rows)},center)
+        if len(rows) != len(PITCH_ORDER) or any(a >= b for a,b in zip(rows,rows[1:])):
+            raise ValueError('检测到的 15 个音位顺序或数量异常，未建立音名映射')
+        return RailState({n:client(x,y) for n,y in zip(PITCH_ORDER,rows)},center)
 
     def layout(self,win,target): return self.observe(win,target).points
+
