@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import ctypes
+import json
 from ctypes import wintypes as wt
 import os
 import queue
@@ -19,7 +20,7 @@ from tkinter import ttk, filedialog
 from dataclasses import dataclass
 from pathlib import Path
 
-from suona_score import Stopped, parse, perform, resolve
+from suona_score import Stopped, parse, perform, resolve, pitch_zone
 from suona_follow import RailTrace
 
 from suona_window import ControllerCover, NativeEvidence, WindowMouse, RailMouse, SystemRailMouse, GAME_ADAPTERS, UNSUPPORTED, select_adapter
@@ -135,7 +136,7 @@ class App:
     def _build(self):
         frame = ttk.Frame(self.root, padding=12); frame.pack(fill="both", expand=True)
         grid = ttk.Frame(frame); grid.pack(fill="x")
-        ttk.Label(grid, text='短谱（数字、延长 -；可粘贴多行）').grid(row=0, columnspan=3, sticky='w')
+        ttk.Label(grid, text="短谱（数字、延长 -；低音用 ,3、3, 或 .3；高音 1 用 '1 或 1'；数字后 . 表示附点时值）").grid(row=0, columnspan=3, sticky='w')
         self.sequence = tk.Text(grid, height=5, width=62)
         self.sequence.grid(row=1, columnspan=3, sticky='we'); self.sequence.insert('1.0', self.example)
         ttk.Button(grid, text='加载 TXT 简谱', command=self.load_score).grid(row=2, column=0, sticky='w')
@@ -144,6 +145,9 @@ class App:
         ttk.Button(buttons, text="开始演奏", command=self.start).pack(side="left")
         ttk.Button(buttons, text='在游戏按 F8 起奏', command=lambda:self.start(from_game=True)).pack(side='left')
         ttk.Button(buttons, text="只预演", command=lambda: self.start(True)).pack(side='left')
+        ttk.Button(buttons, text="人工鼠标测试", command=self.start_manual_test).pack(side='left')
+        ttk.Button(buttons, text="SendInput测试", command=self.start_sendinput_test).pack(side='left')
+        ttk.Button(buttons, text="SendInput下移", command=self.start_sendinput_down_test).pack(side='left')
         ttk.Button(buttons, text="停止", command=self.stop).pack(side="left", padx=8)
         ttk.Button(buttons, text="安全急停 (F12)", command=self.stop).pack(side="left")
         ttk.Button(buttons,text='复制本次摘要',command=self.copy_summary).pack(side='left')
@@ -295,7 +299,7 @@ class App:
                 ys=[y for y,_ in rows]
                 result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
                                   'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
-                                  'pointer_start':pointer_start,'pointer_end':win.cursor(),'gain':1.6,'samples':len(rows)}
+                                  'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
                 if mode=='ab_manual':
                     self._write('人工鼠标结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
                     self.log_queue.put(('status','人工鼠标测试完成，请确认游戏声音和游标变化'))
@@ -334,12 +338,12 @@ class App:
                                  'requested_dest':dest,'visual_start_y':rows[0][0] if rows else None,
                                  'visual_end_y':end.knob[1],'visual_min_y':min(ys) if ys else None,
                                  'visual_max_y':max(ys) if ys else None,'pointer_start':rows[0][1] if rows else None,
-                                 'pointer_end':win.cursor(),'samples':len(rows)}
+                                 'pointer_end':win.cursor(),'gain':1.6,'samples':len(rows)}
             self._write('输入测试结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
             self.log_queue.put(('status','输入测试完成，请听游戏声音并查看游标数据'))
         except Exception as exc:
-            self._write('输入测试失败 | '+str(exc))
-            self.log_queue.put(('status','输入测试失败：'+str(exc)))
+            self._write('A/B 对照失败 | '+str(exc))
+            self.log_queue.put(('status','A/B 对照失败：'+str(exc)))
         finally:
             self.root.after(0,lambda:self.restore_visibility(req))
 
@@ -560,7 +564,8 @@ class App:
                     win.check(target); checked_once=True
         def notify(note, point, duration):
             dest = f' → {points.get(note.pitch, "预演")}' if note.pitch else ''
-            self._write(f'{note.where} {note.pitch or "休止"}{dest} · {note.beats:g} 拍 / {duration:g} 秒')
+            zone = f' [{pitch_zone(note.pitch)}]' if note.pitch else ''
+            self._write(f'{note.where} {note.pitch or "休止"}{zone}{dest} · {note.beats:g} 拍 / {duration:g} 秒')
         result = ('已投递窗口消息（仅表示进入目标线程队列，未证明游戏接收或发声）'
                   if live else '预演完成')
         try:
@@ -573,6 +578,12 @@ class App:
                 events = [(n, endpoints[p] if p is not None else None) for n, p in calibrated]
                 recipients=sorted({e[0].hwnd for e in endpoints.values()})
                 if recipients: self._write('执行前复核通过 | 预期收件 HWND='+', '.join(hex(h) for h in recipients)+'（尚未投递）')
+                seen=[]
+                for note in score.notes:
+                    if note.pitch and note.pitch not in seen:
+                        seen.append(note.pitch)
+                mapping='；'.join(f'{p}[{pitch_zone(p)}]→x={points[p][0]},y={points[p][1]}' for p in seen)
+                if mapping: self._write('谱面音位映射（按画面实测，不按等距猜测） | '+mapping)
             else:
                 events = [(n, None) for n in score.notes]
             perform(events, score.bpm, mouse, guard, notify, self.stop_event.wait, legato=rail)
@@ -671,3 +682,4 @@ def build_test_panel(root):
 
 
 if __name__ == "__main__": main()
+
