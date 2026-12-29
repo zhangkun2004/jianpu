@@ -473,7 +473,7 @@ class App:
         live = ident is not None
         win = self.win if live else None
         rail = live and getattr(adapter,'rail_drag',False) is True
-        endpoints = {}; next_panel = float('inf'); next_instances = time.monotonic()+.5
+        endpoints = {}; next_panel = float('inf'); next_instances = float('inf')
         hidden=getattr(self,'hidden_req',None)
         cover_until=hidden['cover_until'] if hidden and hidden.get('identity')==ident else 0
         waiting=False
@@ -558,7 +558,6 @@ class App:
                 if win.u.GetForegroundWindow()!=target.hwnd: raise Stopped('游戏已失焦')
                 if not checked_once:
                     win.check(target); checked_once=True
-                if time.monotonic() >= next_instances: instances()
         def notify(note, point, duration):
             dest = f' → {points.get(note.pitch, "预演")}' if note.pitch else ''
             self._write(f'{note.where} {note.pitch or "休止"}{dest} · {note.beats:g} 拍 / {duration:g} 秒')
