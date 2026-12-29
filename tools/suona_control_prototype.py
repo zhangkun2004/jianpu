@@ -124,7 +124,7 @@ class App:
         self.log_queue = queue.Queue()
         self.adapters = tuple(adapters)  # developer-owned; never populated from user data
         self.win = Windows() if self.adapters and live_available and sys.platform == 'win32' else None
-        self.example = '@bpm=90\n1 2 3 2 1 0'
+        self.example = '@bpm=90\n1 2 3 2 1'
         self.locked = False
         self.drag_summary=''
         self.status = tk.StringVar(value='加载或粘贴简谱后，选择开始演奏或只预演。')
@@ -135,7 +135,7 @@ class App:
     def _build(self):
         frame = ttk.Frame(self.root, padding=12); frame.pack(fill="both", expand=True)
         grid = ttk.Frame(frame); grid.pack(fill="x")
-        ttk.Label(grid, text='短谱（数字、休止 0、延长 -；可粘贴多行）').grid(row=0, columnspan=3, sticky='w')
+        ttk.Label(grid, text='短谱（数字、延长 -；可粘贴多行）').grid(row=0, columnspan=3, sticky='w')
         self.sequence = tk.Text(grid, height=5, width=62)
         self.sequence.grid(row=1, columnspan=3, sticky='we'); self.sequence.insert('1.0', self.example)
         ttk.Button(grid, text='加载 TXT 简谱', command=self.load_score).grid(row=2, column=0, sticky='w')
