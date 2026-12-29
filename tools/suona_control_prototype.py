@@ -226,12 +226,14 @@ class App:
 
     def start_sendinput_test(self): self.start_input_test('sendinput')
 
+    def start_sendinput_down_test(self): self.start_input_test('sendinput_down')
+
     def start_input_test(self, mode):
         if self.busy(): return
         if not self.adapters or not self.win:
             self.status.set('当前环境只可预演，不能做真实游戏测试')
             return
-        label='人工鼠标测试' if mode=='manual' else 'SendInput测试'
+        label='人工鼠标测试' if mode=='manual' else 'SendInput下移' if mode=='sendinput_down' else 'SendInput测试'
         self.status.set(label+'将隐藏控制器，请保持游戏前台')
         self._write(label+' | 点击后不弹窗，控制器隐藏后开始测试')
         self.stop_event.clear(); owner=self.win.u.GetAncestor(self.root.winfo_id(),2)
@@ -303,7 +305,7 @@ class App:
                 except Exception:
                     if initial_state is None: raise
                     start=initial_state
-            above=[(p[1],name,p) for name,p in start.points.items() if p[1]<start.knob[1]]
+            above=[] if mode=='ab_sendinput_down' else [(p[1],name,p) for name,p in start.points.items() if p[1]<start.knob[1]]
             below=[(p[1],name,p) for name,p in start.points.items() if p[1]>start.knob[1]]
             if above:
                 _,target_note,dest=max(above,key=lambda item:item[0]); direction='上移'
