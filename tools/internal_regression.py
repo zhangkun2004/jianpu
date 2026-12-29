@@ -88,6 +88,18 @@ def test_suona_knob_alignment_preserves_unequal_gaps():
     assert align_rows_to_knob(rows,300) == rows
 
 
+def test_system_mouse_visual_residual_correction():
+    ident=Identity(1,2,3,4,'game.exe','UnityWndClass')
+    target=(ident,0x00100010); actual=(ident,0x00200020)
+    win=Mock()
+    win.endpoint_screen.side_effect=lambda ep:(100,482) if ep==target else (100,508)
+    seen=iter([actual, target])
+    mouse=SystemRailMouse(win,ident,lambda:target,threading.RLock(),lambda:None,
+                          observe_knob=lambda:next(seen))
+    mouse._correct_visual_residual(target,lambda:None)
+    assert win.system_drag_delta.call_count >= 1
+
+
 if __name__ == '__main__':
     test_system_mouse_press_move_release()
     test_score_timing_has_no_skipped_notes()
@@ -96,5 +108,6 @@ if __name__ == '__main__':
     test_suona_octave_markers_are_distinct()
     test_suona_pitch_order_keeps_measured_unequal_rows()
     test_suona_knob_alignment_preserves_unequal_gaps()
+    test_system_mouse_visual_residual_correction()
     print('internal regression ok')
 
