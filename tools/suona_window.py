@@ -614,10 +614,11 @@ class RailMouse(WindowMouse):
 
 class SystemRailMouse(RailMouse):
     """Real system mouse path for the verified foreground game only."""
-    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None,gain=1.0,observe_knob=None):
+    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None,gain=1.0,observe_knob=None,diagnostic=None):
         super().__init__(win,ident,pre_down,gate,cancelled,trace,evidence)
         self.gain=float(gain)
         self.observe_knob=observe_knob
+        self.diagnostic=diagnostic
         self.saved_cursor=None
         self.rail_x=None
 
@@ -642,6 +643,8 @@ class SystemRailMouse(RailMouse):
             # Leave the normal guard/panel path to stop instead of guessing.
             if abs(residual) > 96:
                 return
+            if self.diagnostic:
+                self.diagnostic(f'视觉补偿 | 目标y={target_y:g} 实测y={actual_y:g} 残差={residual:g}px')
             guard()
             with self.gate:
                 self.cancelled()
