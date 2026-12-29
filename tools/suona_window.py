@@ -521,6 +521,14 @@ class NativeEvidence:
         """Move the held pointer with timed small relative vertical steps."""
         current=self.cursor()
         dy=round((point[1]-current[1])*float(gain))
+        self.system_drag_delta(dy,step_px=step_px,interval=interval,gain=1.0)
+        # Keep the actual end position for diagnostics. The game cursor is the
+        # acceptance signal, so pointer quantization must not abort the A/B test.
+        return self.cursor()
+
+    def system_drag_delta(self, dy, step_px=3, interval=.01, gain=1.0):
+        """Send a bounded relative vertical delta while the button is held."""
+        dy=round(float(dy)*float(gain))
         # The relative events below always send dx=0. Any x difference here
         # comes from absolute-coordinate quantization or an existing pointer
         # offset, not from a requested horizontal note change.
@@ -532,9 +540,6 @@ class NativeEvidence:
             self._send_input(MOUSEEVENTF_MOVE,0,amount)
             remaining-=abs(amount)
             if remaining: time.sleep(interval)
-        # Keep the actual end position for diagnostics. The game cursor is the
-        # acceptance signal, so pointer quantization must not abort the A/B test.
-        return self.cursor()
 
     def restore_cursor(self, point, root):
         if point and self.foreground_is(root):
@@ -609,11 +614,38 @@ class RailMouse(WindowMouse):
 
 class SystemRailMouse(RailMouse):
     """Real system mouse path for the verified foreground game only."""
-    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None,gain=1.0):
+    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None,gain=1.0,observe_knob=None):
         super().__init__(win,ident,pre_down,gate,cancelled,trace,evidence)
         self.gain=float(gain)
+        self.observe_knob=observe_knob
         self.saved_cursor=None
         self.rail_x=None
+
+    def _correct_visual_residual(self, endpoint, guard):
+        """Use bounded visual feedback to remove SendInput under-travel."""
+        if self.observe_knob is None:
+            return
+        target_y=self._vertical_screen(endpoint)[1]
+        for _ in range(4):
+            time.sleep(.02)
+            try:
+                actual=self.observe_knob()
+            except Exception:
+                return
+            if actual is None or actual[0] != endpoint[0]:
+                return
+            actual_y=self._vertical_screen(actual)[1]
+            residual=target_y-actual_y
+            if abs(residual) <= 4:
+                return
+            # A large residual is more likely a stale frame or a changed rail.
+            # Leave the normal guard/panel path to stop instead of guessing.
+            if abs(residual) > 96:
+                return
+            guard()
+            with self.gate:
+                self.cancelled()
+                self.win.system_drag_delta(residual,step_px=3,interval=.005)
 
     def _vertical_screen(self, endpoint):
         x,y=self.win.endpoint_screen(endpoint)
@@ -648,7 +680,9 @@ class SystemRailMouse(RailMouse):
             with self.gate:
                 self.cancelled()
                 self.win.system_drag_to(self._vertical_screen(endpoint),step_px=4,interval=.005,gain=self.gain)
-                self.held=endpoint; self.moved_at=time.monotonic(); self.sent[1]+=1
+                self.held=endpoint; self.sent[1]+=1
+                self._correct_visual_residual(endpoint,guard)
+                self.moved_at=time.monotonic()
             self._trace_posted('MOVE',endpoint,self.moved_at)
 
     def release(self,guard=None):
@@ -665,3 +699,4 @@ class SystemRailMouse(RailMouse):
                 self.win.restore_cursor(self.saved_cursor,self.ident)
                 self.saved_cursor=None
                 self.rail_x=None
+
