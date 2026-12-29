@@ -293,7 +293,7 @@ class App:
                 ys=[y for y,_ in rows]
                 result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
                                   'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
-                                  'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
+                                  'pointer_start':pointer_start,'pointer_end':win.cursor(),'gain':1.6,'samples':len(rows)}
                 if mode=='ab_manual':
                     self._write('人工鼠标结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
                     self.log_queue.put(('status','人工鼠标测试完成，请确认游戏声音和游标变化'))
@@ -318,7 +318,7 @@ class App:
                     state=observe_now()
                     if state is not None: rows.append((state.knob[1],win.cursor()))
                     time.sleep(.01)
-                win.system_drag_to(target.screen(dest),step_px=3,interval=.01)
+                win.system_drag_to(target.screen(dest),step_px=3,interval=.01,gain=1.6)
                 for _ in range(12):
                     state=observe_now()
                     if state is not None: rows.append((state.knob[1],win.cursor()))
