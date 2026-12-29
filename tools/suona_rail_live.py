@@ -18,6 +18,26 @@ PITCH_ORDER = ("1'", 7, 6, 5, 4, 3, 2, 1,
                '7,', '6,', '5,', '4,', '3,', '2,', '1,')
 
 
+def align_rows_to_knob(rows, knob, *, max_offset=4.0):
+    """Align tick-line centers to the detected knob center without equalizing gaps.
+
+    The bright horizontal ridge and the circular knob center can differ by a
+    reference pixel because of antialiasing.  At 2560x1440 that becomes a few
+    screen pixels.  Use the nearest measured row as the anchor and translate
+    every measured row by the same small offset.  Large differences are left
+    untouched because they indicate an uncertain detection rather than a
+    calibration offset.
+    """
+    rows = tuple(rows)
+    if knob is None or not rows:
+        return rows
+    nearest = min(rows, key=lambda y: abs(y - knob))
+    offset = float(knob) - float(nearest)
+    if abs(offset) > max_offset:
+        return rows
+    return tuple(y + offset for y in rows)
+
+
 class BitmapHeader(C.Structure):
     _fields_ = [('size', W.DWORD), ('width', W.LONG), ('height', W.LONG), ('planes', W.WORD),
                 ('bpp', W.WORD), ('compression', W.DWORD), ('bytes', W.DWORD),
@@ -152,9 +172,10 @@ class RailAdapter:
             if probe: probe.missing(begin,end)
             raise
         if probe: probe.observe(gray,rail,begin,end)
-        if len(rows) != len(PITCH_ORDER) or any(a >= b for a,b in zip(rows,rows[1:])):
+        mapped_rows = align_rows_to_knob(rows, knob)
+        if len(mapped_rows) != len(PITCH_ORDER) or any(a >= b for a,b in zip(mapped_rows,mapped_rows[1:])):
             raise ValueError('检测到的 15 个音位顺序或数量异常，未建立音名映射')
-        return RailState({n:client(x,y) for n,y in zip(PITCH_ORDER,rows)},center)
+        return RailState({n:client(x,y) for n,y in zip(PITCH_ORDER,mapped_rows)},center)
 
     def layout(self,win,target): return self.observe(win,target).points
 
