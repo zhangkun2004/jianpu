@@ -551,10 +551,13 @@ class App:
         mouse_class = SystemRailMouse if rail and getattr(adapter,'input_mode','postmessage') == 'system' else RailMouse
         if rail:
             self._write('执行输入链路 | '+('真实虚拟鼠标（SendInput）' if mouse_class is SystemRailMouse else '窗口消息（PostMessageW）'))
-        mouse = (mouse_class(win,ident,pre_down,self.action_gate,stop_check,trace,
-                             evidence=lambda ep: win.endpoint_evidence(target,ep),
-                             observe_knob=(lambda: observe().knob) if mouse_class is SystemRailMouse else None)
-                 if rail else WindowMouse(win,ident,pre_down))
+        if rail:
+            mouse_kwargs={'evidence':lambda ep: win.endpoint_evidence(target,ep)}
+            if mouse_class is SystemRailMouse:
+                mouse_kwargs['observe_knob']=lambda: observe().knob
+            mouse=mouse_class(win,ident,pre_down,self.action_gate,stop_check,trace,**mouse_kwargs)
+        else:
+            mouse=WindowMouse(win,ident,pre_down)
         checked_once=False
         def guard():
             nonlocal checked_once
