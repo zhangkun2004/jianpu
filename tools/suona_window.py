@@ -350,7 +350,7 @@ class NativeEvidence:
             return pids
         finally: self.k.CloseHandle(snap)
 
-    def main_window(self,pid,image):
+    def main_window(self,pid,image,classes=None):
         rows=[]; errors=[]
         def visit(hwnd, _):
             try:
@@ -360,6 +360,7 @@ class NativeEvidence:
                 if self.dwm.DwmGetWindowAttribute(hwnd,14,C.byref(cloak),C.sizeof(cloak))==0 and cloak.value: return True
                 row=self.identity(hwnd)
                 if row.pid!=pid or row.exe!=image: raise ValueError('同名进程不匹配已核实的游戏安装路径')
+                if classes and row.cls not in classes: return True
                 # Never redirect to a modal/owned popup, nor silently drive its owner.
                 if self.u.GetWindow(hwnd,4): raise ValueError('游戏有可见的附属窗口；不能确认主窗可安全起奏')
                 if not self.u.IsWindowEnabled(hwnd): raise ValueError('游戏主窗被禁用，可能有对话框')
@@ -375,18 +376,19 @@ class NativeEvidence:
 
     def discover(self,adapters):
         candidates=[]
+        classes={getattr(a,'window_class',None) for a in adapters if getattr(a,'window_class',None)}
         for image in {a.discovery_image for a in adapters if a.discovery_image}:
             pids=self.named_pids(image)
             if not pids: continue
             if len(pids)!=1: raise ValueError('游戏进程不唯一，请只运行一个实例')
-            ident=self.main_window(pids[0],image); select_adapter(adapters,ident); candidates.append(ident)
+            ident=self.main_window(pids[0],image,classes); select_adapter(adapters,ident); candidates.append(ident)
         if not candidates: raise ValueError('没有找到受支持的游戏进程，请先打开游戏')
         if len(candidates)!=1: raise ValueError('存在多个受支持目标，未选择')
         return candidates[0]
 
     def unique(self, ident):
         if self.named_pids(ident.exe)!=[ident.pid]: raise ValueError('游戏进程不唯一或实例已改变')
-        if self.main_window(ident.pid,ident.exe)!=ident: raise ValueError('游戏主窗实例已改变')
+        if self.main_window(ident.pid,ident.exe,{ident.cls})!=ident: raise ValueError('游戏主窗实例已改变')
 
     def request_foreground(self,owner,ident):
         # Called in the user's foreground button callback, before minimizing ourselves.
