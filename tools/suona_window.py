@@ -222,7 +222,7 @@ class NativeEvidence:
                 f'目标拥有层={"是" if owned_layer else "否"} '
                 f'已知录制覆盖层={"是" if known_overlay else "否"} '
                 f'控制器进程={"是" if self.controller_window(hwnd) else "否"}')
-        same_process_target_layer=bool(same_pid and root==target.hwnd)
+        same_process_target_layer=bool(same_pid)
         return owned_layer, known_overlay, detail, same_process_target_layer
 
     def _target_hit(self,target,hwnd):
