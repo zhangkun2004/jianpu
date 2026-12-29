@@ -424,24 +424,26 @@ class App:
             req['hwnd'],req['identity']=fg,ident
             ab_mode=str(req.get('mode','')).startswith('ab_')
             ab_initial_state=None
-            if ab_mode and not req['yielded'] and req['last']!='cover':
+            pre_state=None
+            if not req['yielded'] and req['last']!='cover':
                 req['stage']='面板与音位'
-                ab_deadline=time.monotonic()+3.0; ab_last=None
-                while time.monotonic()<ab_deadline:
+                pre_deadline=time.monotonic()+3.0; pre_last=None
+                while time.monotonic()<pre_deadline:
                     try:
-                        ab_initial_state=adapter.observe(win,target); break
+                        pre_state=adapter.observe(win,target); break
                     except Exception as exc:
-                        ab_last=exc; time.sleep(.05)
-                if ab_initial_state is None:
-                    raise ab_last or Stopped('输入测试前置轨道暂时无法识别')
-                points=ab_initial_state.points
-                req['ab_initial_state']=ab_initial_state
-                self._write('输入测试 | 前置轨道已确认，准备隐藏控制器')
+                        pre_last=exc; time.sleep(.05)
+                if pre_state is None:
+                    raise pre_last or Stopped('演奏前置轨道暂时无法识别')
+                points=pre_state.points
+                if ab_mode: req['ab_initial_state']=pre_state
+                else: req['pre_state']=pre_state
+                self._write('演奏前置轨道已确认，准备隐藏控制器')
             if not req['yielded'] or req['last']=='cover':
                 req['stage']='控制器退场'; self.hide_visibility(req)
                 win.check(target)
             req['stage']='面板与音位'
-            if not (ab_mode and ab_initial_state is not None):
+            if pre_state is None:
                 try: points=adapter.layout(win,target)
                 except ControllerCover as exc:
                     req['cover_reason']=str(exc)
@@ -451,7 +453,7 @@ class App:
             win.check(target)
             if str(req.get('mode','')).startswith('ab_'):
                 self._write(f'A/B 面板与音位通过 | 准备开始人工采样')
-                initial_state=req.get('ab_initial_state') or adapter.observe(win,target)
+                initial_state=req.get('ab_initial_state') or req.get('pre_state') or adapter.observe(win,target)
                 points=initial_state.points
                 self.launch_ab_test(ident,target,points,adapter,req,initial_state); self.pending=None
             else:
