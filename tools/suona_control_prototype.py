@@ -294,6 +294,10 @@ class App:
                 result['manual']={'visual_start_y':start.knob[1],'visual_end_y':end.knob[1],
                                   'visual_min_y':min(ys) if ys else None,'visual_max_y':max(ys) if ys else None,
                                   'pointer_start':pointer_start,'pointer_end':win.cursor(),'samples':len(rows)}
+                if mode=='ab_manual':
+                    self._write('人工鼠标结果（声音由人工确认） | '+json.dumps(result,ensure_ascii=False))
+                    self.log_queue.put(('status','人工鼠标测试完成，请确认游戏声音和游标变化'))
+                    return
             else:
                 try: start=observe_retry()
                 except Exception:
