@@ -609,8 +609,9 @@ class RailMouse(WindowMouse):
 
 class SystemRailMouse(RailMouse):
     """Real system mouse path for the verified foreground game only."""
-    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None):
+    def __init__(self,win,ident,pre_down,gate,cancelled,trace=None,evidence=None,gain=1.6):
         super().__init__(win,ident,pre_down,gate,cancelled,trace,evidence)
+        self.gain=float(gain)
         self.saved_cursor=None
         self.rail_x=None
 
@@ -646,7 +647,7 @@ class SystemRailMouse(RailMouse):
             guard()
             with self.gate:
                 self.cancelled()
-                self.win.system_drag_to(self._vertical_screen(endpoint),step_px=3,interval=.01)
+                self.win.system_drag_to(self._vertical_screen(endpoint),step_px=3,interval=.01,gain=self.gain)
                 self.held=endpoint; self.moved_at=time.monotonic(); self.sent[1]+=1
             self._trace_posted('MOVE',endpoint,self.moved_at)
 
