@@ -459,21 +459,21 @@ class App:
             else:
                 resolve(req['score'],points,lambda p:None)
                 self._write(f'面板与音位通过 | 起奏准备耗时 {time.monotonic()-req["t0"]:.2f}s，准备执行（尚未投递）')
-                self.launch(req['score'],ident,target,points,adapter); self.pending=None
+                self.launch(req['score'],ident,target,points,adapter,pre_state); self.pending=None
         except Exception as exc:
             self.pending=None
             self.refused(req['stage'],exc,req.get('geometry'),req.get('expected'))
             if req['yielded']: self.restore_visibility(req)
 
-    def launch(self,score,ident,target,points,adapter):
+    def launch(self,score,ident,target,points,adapter,initial_state=None):
         self.status.set('只预演（无系统输入）' if ident is None else '执行短谱 · F12 急停')
-        self.worker = threading.Thread(target=self._play, args=(score, ident, target, points, adapter)); self.worker.start()
+        self.worker = threading.Thread(target=self._play, args=(score, ident, target, points, adapter,initial_state)); self.worker.start()
 
-    def _play(self, score, ident, target, points, adapter):
+    def _play(self, score, ident, target, points, adapter,initial_state=None):
         live = ident is not None
         win = self.win if live else None
         rail = live and getattr(adapter,'rail_drag',False) is True
-        endpoints = {}; next_panel = next_instances = 0
+        endpoints = {}; next_panel = float('inf'); next_instances = time.monotonic()+.5
         hidden=getattr(self,'hidden_req',None)
         cover_until=hidden['cover_until'] if hidden and hidden.get('identity')==ident else 0
         waiting=False
@@ -515,10 +515,15 @@ class App:
             next_panel = time.monotonic() + .05
             return state
         def pre_down():
-            instances(); state=panel()
-            for point, ep in endpoints.items():
-                if win.endpoint(target, point) != ep:
-                    raise Stopped('接收控件或客户区坐标已变化，已停止')
+            if mouse.held is not None:
+                grab=mouse.held; state=None
+            else:
+                state=initial_state or observe()
+                grab=win.endpoint(target,state.knob) if rail else None
+            if state is not None:
+                for point, ep in endpoints.items():
+                    if win.endpoint(target, point) != ep:
+                        raise Stopped('接收控件或客户区坐标已变化，已停止')
             # Check physical mouse buttons only before the first synthetic
             # press. After SendInput releases its own button, Windows can keep
             # the asynchronous button state high for the next scheduling tick.
@@ -532,8 +537,7 @@ class App:
             if pressed:
                 raise Stopped('请先松开鼠标按键和修饰键（检测到：'+ '、'.join(pressed) +'）')
             if rail:
-                trace.grab=state.knob
-                grab=win.endpoint(target,state.knob)
+                if state is not None: trace.grab=state.knob
                 trace.recv_dpi[grab[0].hwnd]=win.u.GetDpiForWindow(grab[0].hwnd)
                 trace.thread_capture=win.thread_capture(ident,grab[0])
                 return grab
@@ -546,14 +550,15 @@ class App:
         mouse = (mouse_class(win,ident,pre_down,self.action_gate,stop_check,trace,
                              evidence=lambda ep: win.endpoint_evidence(target,ep))
                  if rail else WindowMouse(win,ident,pre_down))
+        checked_once=False
         def guard():
+            nonlocal checked_once
             stop_check()
             if live:
-                win.check(target)
-                for p, ep in endpoints.items():
-                    if win.point(target, target.screen(p)) != ep[0].hwnd: raise Stopped('音位接收窗口已改变')
+                if win.u.GetForegroundWindow()!=target.hwnd: raise Stopped('游戏已失焦')
+                if not checked_once:
+                    win.check(target); checked_once=True
                 if time.monotonic() >= next_instances: instances()
-                if time.monotonic() >= next_panel: panel()
         def notify(note, point, duration):
             dest = f' → {points.get(note.pitch, "预演")}' if note.pitch else ''
             self._write(f'{note.where} {note.pitch or "休止"}{dest} · {note.beats:g} 拍 / {duration:g} 秒')
