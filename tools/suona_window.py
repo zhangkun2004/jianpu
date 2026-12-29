@@ -517,10 +517,10 @@ class NativeEvidence:
     def system_button(self, down):
         self._send_input(MOUSEEVENTF_LEFTDOWN if down else MOUSEEVENTF_LEFTUP)
 
-    def system_drag_to(self, point, step_px=3, interval=.01):
+    def system_drag_to(self, point, step_px=3, interval=.01, gain=1.0):
         """Move the held pointer with timed small relative vertical steps."""
         current=self.cursor()
-        dy=point[1]-current[1]
+        dy=round((point[1]-current[1])*float(gain))
         # The relative events below always send dx=0. Any x difference here
         # comes from absolute-coordinate quantization or an existing pointer
         # offset, not from a requested horizontal note change.
