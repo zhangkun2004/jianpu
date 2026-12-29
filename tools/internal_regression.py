@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 ROOT=Path(__file__).parent
 sys.path.insert(0,str(ROOT))
-from suona_score import parse, perform, resolve
+from suona_score import parse, perform, resolve, pitch_zone
 from suona_window import Identity, SystemRailMouse
 
 def test_system_mouse_press_move_release():
@@ -46,8 +46,18 @@ def test_current_ui_and_route_constants():
     rail=(ROOT/'suona_window.py').read_text(encoding='utf-8')
     assert 'step_px=3' in rail and 'gain=self.gain' in rail
 
+
+def test_suona_two_direction_zones():
+    assert pitch_zone("1'") == 'up'
+    assert pitch_zone(7) == 'up'
+    assert pitch_zone(2) == 'up'
+    assert pitch_zone(1) == 'boundary'
+    assert pitch_zone('7,') == 'down'
+    assert pitch_zone('1,') == 'down'
+
 if __name__ == '__main__':
     test_system_mouse_press_move_release()
     test_score_timing_has_no_skipped_notes()
     test_current_ui_and_route_constants()
+    test_suona_two_direction_zones()
     print('internal regression ok')
