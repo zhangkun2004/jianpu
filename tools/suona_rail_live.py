@@ -14,28 +14,17 @@ GAME_IMAGE = ntpath.normcase(r'D:\超自然\preternatural\preternatural.exe')
 # occurrences of the same digit are different pitches and must never collapse
 # into one dictionary key. Coordinates are filled from the detected `rows`
 # array below, so the unequal gaps in the screenshot are preserved.
+# The game sprite's active anchor is its top edge. The detector's knob value is
+# the ring center, so convert it to the active anchor in the 640x360 reference
+# image before using it as the current pitch position.
 PITCH_ORDER = ("1'", 7, 6, 5, 4, 3, 2, 1,
                '7,', '6,', '5,', '4,', '3,', '2,', '1,')
+KNOB_ACTIVE_OFFSET = -7.0
 
 
-def align_rows_to_knob(rows, knob, *, max_offset=4.0):
-    """Align tick-line centers to the detected knob center without equalizing gaps.
-
-    The bright horizontal ridge and the circular knob center can differ by a
-    reference pixel because of antialiasing.  At 2560x1440 that becomes a few
-    screen pixels.  Use the nearest measured row as the anchor and translate
-    every measured row by the same small offset.  Large differences are left
-    untouched because they indicate an uncertain detection rather than a
-    calibration offset.
-    """
-    rows = tuple(rows)
-    if knob is None or not rows:
-        return rows
-    nearest = min(rows, key=lambda y: abs(y - knob))
-    offset = float(knob) - float(nearest)
-    if abs(offset) > max_offset:
-        return rows
-    return tuple(y + offset for y in rows)
+def knob_active_row(knob):
+    """Convert the detected ring center to the game's active top-edge anchor."""
+    return None if knob is None else float(knob) + KNOB_ACTIVE_OFFSET
 
 
 class BitmapHeader(C.Structure):
@@ -155,14 +144,16 @@ class RailAdapter:
         def client(cx,cy): return int((cx+.5)*w/640),int((cy+.5)*h/360)
         # Center of each measured pixel, never guessed equidistant ticks. Inspect the
         # rail, labels and knob for foreign windows; the actual drag must have one recipient.
-        center=client(x,knob)
-        samples=[center]
+        active_knob=knob_active_row(knob)
+        ring_center=client(x,knob)
+        active_center=client(x,active_knob)
+        samples=[ring_center,active_center]
         for i,y in enumerate(rows):
             samples.extend((client(x,y),client(x+(39 if i in (0,7,14) else 23),y)))
         samples.extend((client(x-4,knob),client(x+4,knob)))
         try:
             win.clear_rail(target,client(x-9,min(rows[0],knob)-8),client(x+49,max(rows[-1],knob)+8),sample_points=tuple(samples))
-            hit=win.point(target,target.screen(center))
+            hit=win.point(target,target.screen(ring_center))
             for i,y in enumerate(rows):
                 if win.point(target,target.screen(client(x,y)))!=hit: raise ValueError('竖轨被分隔或遮挡')
                 win.point(target,target.screen(client(x+(39 if i in (0,7,14) else 23),y)))
@@ -171,11 +162,10 @@ class RailAdapter:
         except Exception:
             if probe: probe.missing(begin,end)
             raise
-        if probe: probe.observe(gray,rail,begin,end)
-        mapped_rows = align_rows_to_knob(rows, knob)
-        if len(mapped_rows) != len(PITCH_ORDER) or any(a >= b for a,b in zip(mapped_rows,mapped_rows[1:])):
+        if probe: probe.observe(gray,(x,rows,active_knob),begin,end)
+        if len(rows) != len(PITCH_ORDER) or any(a >= b for a,b in zip(rows,rows[1:])):
             raise ValueError('检测到的 15 个音位顺序或数量异常，未建立音名映射')
-        return RailState({n:client(x,y) for n,y in zip(PITCH_ORDER,mapped_rows)},center)
+        return RailState({n:client(x,y) for n,y in zip(PITCH_ORDER,rows)},active_center)
 
     def layout(self,win,target): return self.observe(win,target).points
 
