@@ -20,7 +20,7 @@ def test_system_mouse_press_move_release():
     mouse.release()
     assert mouse.sent == [1,1,1], mouse.sent
     win.system_move.assert_called_once_with((100,200))
-    win.system_drag_to.assert_called_once_with((100,260),step_px=3,interval=.01,gain=1.6)
+    win.system_drag_to.assert_called_once_with((100,260),step_px=4,interval=.005,gain=1.0)
     win.system_button.assert_any_call(True)
     win.system_button.assert_any_call(False)
     win.restore_cursor.assert_called_once_with((8,9),ident)
