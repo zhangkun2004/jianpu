@@ -3,7 +3,12 @@ from dataclasses import dataclass, replace
 import re
 import time
 
-NOTE = re.compile(r"([0-7])([,']?)(_{0,2})(\.?)(!?)")
+# A pitch may carry its octave marker before or after the digit.  Both forms
+# are accepted because copied numbered scores use both `,3` and `3,` for the
+# lower octave, and both `'1` and `1'` for the upper octave. A leading `.` or
+# `·` is also accepted as the lower-octave marker used by some plain-text
+# jianpu sources. A trailing `.` remains the dotted-duration marker.
+NOTE = re.compile(r"(?:(?P<prefix>[,\'.·])?)(?P<digit>[0-7])(?P<suffix>[,']?)(?P<tied>_{0,2})(?P<dot>\.?)(?P<detached>!?)")
 
 
 @dataclass(frozen=True)
@@ -18,6 +23,7 @@ class Note:
 class Score:
     bpm: int
     notes: tuple
+
 
 # The rail has one continuous axis. The center 1 is the octave boundary.
 # Every pitch above it is the up-tone direction. Every pitch below it is the
@@ -54,11 +60,18 @@ def parse(text):
                     pos += 1
                     continue
                 m = NOTE.match(word, pos)
-                if not m or (m.end() < len(word) and word[m.end()] not in '01234567-'):
+                if not m or (m.end() < len(word) and word[m.end()] not in '01234567-,\''):
                     raise ValueError(f'{where}：不支持「{word[pos:]}」或没有可延长的前音')
-                if m[2] and (m[1]=='0' or (m[2]=="'" and m[1]!='1')):
-                    raise ValueError(f'{where}：{m[1]}{m[2]} 超出竖轨音域（低 1 到高 1）')
-                notes.append(Note(m[1]+m[2] if m[2] else int(m[1]), (1.5 if m[4] else 1)/2**len(m[3]), where, bool(m[5])))
+                prefix, digit, suffix = m['prefix'] or '', m['digit'], m['suffix'] or ''
+                if prefix and suffix:
+                    raise ValueError(f'{where}：音高标记不能同时写在数字两侧：{word[pos:m.end()]}')
+                marker = prefix or suffix
+                if marker in ('.', '·'):
+                    marker = ','
+                if marker and (digit == '0' or (marker == "'" and digit != '1')):
+                    raise ValueError(f'{where}：{word[pos:m.end()]} 超出竖轨音域（低 1 到高 1）')
+                pitch = digit + marker if marker else int(digit)
+                notes.append(Note(pitch, (1.5 if m['dot'] else 1)/2**len(m['tied']), where, bool(m['detached'])))
                 pos = m.end()
     if not notes:
         raise ValueError('谱面没有音符或休止')
@@ -120,3 +133,4 @@ def perform(events, bpm, mouse, guard, notify, wait, clock=time.perf_counter, *,
             raise
         if not legato or i+1==len(events) or events[i+1][1] is None or note.detached:
             mouse.release(guard)
+
