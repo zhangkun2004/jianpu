@@ -61,6 +61,7 @@ class Windows(NativeEvidence):
             ('GetWindowTextW', [wt.HWND, wt.LPWSTR, ctypes.c_int], ctypes.c_int),
             ('GetCursorPos', [ctypes.POINTER(wt.POINT)], wt.BOOL),
             ('GetAsyncKeyState', [ctypes.c_int], ctypes.c_short),
+            ('SetWindowPos', [wt.HWND, wt.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint], wt.BOOL),
         ):
             fn = getattr(self.u, name)
             fn.argtypes, fn.restype = args, result
@@ -196,6 +197,9 @@ class App:
         if getattr(self,'closing',False): return
         if req['root_state']!='withdrawn':
             self.root.deiconify()
+            if req.get('restore_no_activate') and self.win:
+                hwnd=self.win.u.GetAncestor(self.root.winfo_id(),2)
+                self.win.u.SetWindowPos(hwnd,ctypes.c_void_p(0),0,0,0,0,0x0001|0x0002|0x0010|0x0040)
             if req['root_state']=='zoomed': self.root.state('zoomed')
         for sub,state in req['tk_hidden']:
             if sub.winfo_exists():
@@ -236,7 +240,7 @@ class App:
         now=time.monotonic()
         req={'owner':owner,'score':None,'t0':now,'deadline':now+1.5,'f8':False,
              'f8_down':False,'last':None,'hwnd':None,'wanted':None,'yielded':False,
-             'stage':label,'mode':'ab_'+mode}
+             'stage':label,'mode':'ab_'+mode,'restore_no_activate':True}
         self.pending=req
         try:
             req['wanted']=self.win.discover(self.adapters)
