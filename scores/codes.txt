@@ -1,7 +1,13 @@
 # 简谱短号表（由 tools/score_codes.py 自动生成，请勿手改）
 # 格式：短号|曲谱文件名。把 .txt 传到 scores/ 并 push 后，GitHub Action 会自动更新本表。
-MLBY|囍_笛子版40秒起_手机版.txt
-6G6Z|囍_笛子版40秒起_电脑版.txt
+LS88|囍_唢呐版_手机版.txt
+8MKM|囍_唢呐版_电脑版.txt
+98QE|囍_笛子版_手机版.txt
+2A7T|囍_笛子版_电脑版.txt
+ZZXW|安和桥_唢呐整页版_手机版.txt
+MZD8|安和桥_唢呐整页版_电脑版.txt
+ZF5Z|小刀会序曲_唢呐片段_手机版.txt
+ZKTP|小刀会序曲_唢呐片段_电脑版.txt
 37NJ|小跳蛙_修改版_手机版.txt
 T6TM|小跳蛙_修改版_电脑版.txt
 A7YS|爱乐之城_雪地舞蹈版_手机版.txt
