@@ -4,8 +4,9 @@
 
 ## 下载
 
-- [**安卓版 v1.0.9 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.0.9.apk) · [更新说明](mobile/notice.txt) · [文件校验](mobile/update.txt)
-- 安卓版改进了亮背景下的琴键识别，重扫失败可预览上次位置。悬浮球可拖到左右边缘，意外消失时会尝试恢复。点 × 主动关闭后，重新打开演奏器再切回游戏即可恢复。
+- [**安卓版 v1.2.0 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.2.0.apk) · [历史公告](mobile/notice.txt) · [文件校验](mobile/update.txt)
+- 笛子和唢呐合并到同一个应用。点悬浮面板左上角的乐器名即可切换，两种乐器分别保存曲目、速度和校准位置。在「曲库」点「刷新曲库」可同时更新两套曲谱，主页支持批量导入 TXT。
+- 首次使用时，在游戏中打开对应乐器。笛子点「识别琴键」，唢呐点「自动校准」。原安卓版可直接覆盖升级，独立唢呐版的数据不会自动转入。
 
 ### Windows 版
 
