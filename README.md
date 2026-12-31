@@ -4,16 +4,23 @@
 
 ## 下载
 
-- [**安卓版 v1.2.0 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.2.0.apk) · [历史公告](mobile/notice.txt) · [文件校验](mobile/update.txt)
-- 笛子和唢呐合并到同一个应用。点悬浮面板左上角的乐器名即可切换，两种乐器分别保存曲目、速度和校准位置。在「曲库」点「刷新曲库」可同时更新两套曲谱，主页支持批量导入 TXT。
+- [**安卓版 v1.2.1 · 下载 APK**](https://raw.githubusercontent.com/zhangkun2004/jianpu/main/mobile/JianpuMobile-v1.2.1.apk) · [历史公告](mobile/notice.txt) · [文件校验](mobile/update.txt)
+- 在主页或悬浮窗点「刷新曲库」，笛子和唢呐会一起更新。清单核对一致且下载成功后，自动移除已下架的在线谱，保留手动导入的谱。网络异常时暂缓清理。
 - 首次使用时，在游戏中打开对应乐器。笛子点「识别琴键」，唢呐点「自动校准」。原安卓版可直接覆盖升级，独立唢呐版的数据不会自动转入。
 
 ### Windows 版
 
-- [最新正式版 v10.38 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.38/JianpuPlayer-10.38.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.38)
+- [最新正式版 v10.42 · Windows 单文件 EXE](https://github.com/zhangkun2004/jianpu/releases/download/v10.42/JianpuPlayer-10.42.exe) · [发布说明](https://github.com/zhangkun2004/jianpu/releases/tag/v10.42)
 - 首次安装请把程序放在可写的独立文件夹中。运行需要 Windows、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
-- 升级前请先停止演奏。在旧版「说明」里点「检查更新」，再选「更新到 v10.38」并确认。手动升级时先关闭旧版，把新版 EXE 放在原目录，保留 `JianpuData` 和 `_新版设置.txt`，即可继续使用已有曲谱、收藏和设置。
-- [旧版 v10.37](https://github.com/zhangkun2004/jianpu/releases/download/v10.37/JianpuPlayer-10.37.exe) · [旧版 v10.36](https://github.com/zhangkun2004/jianpu/releases/download/v10.36/JianpuPlayer-10.36.exe) · [旧版 v10.33](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
+- 升级前请先停止演奏。在旧版「说明」里点「检查更新」，再选「更新到 v10.42」并确认。手动升级时先关闭旧版，把新版 EXE 放在原目录，保留 `JianpuData` 和 `_新版设置.txt`，即可继续使用已有曲谱、收藏和设置。
+- [旧版 v10.38](https://github.com/zhangkun2004/jianpu/releases/download/v10.38/JianpuPlayer-10.38.exe) · [旧版 v10.37](https://github.com/zhangkun2004/jianpu/releases/download/v10.37/JianpuPlayer-10.37.exe) · [旧版 v10.36](https://github.com/zhangkun2004/jianpu/releases/download/v10.36/JianpuPlayer-10.36.exe) · [旧版 v10.33](https://github.com/zhangkun2004/jianpu/releases/download/v10.33/JianpuPlayer-10.33.exe) · [旧版 v10.32](https://github.com/zhangkun2004/jianpu/releases/download/v10.32/JianpuPlayer-10.32.exe)
+
+## v10.42 曲库刷新与乐器切换
+
+- 在演奏器和游戏中选择相同的乐器。可选 8 键竹笛、21 键三排和唢呐。首次使用唢呐时，请在高级设置核对游戏主程序路径。唢呐会移动鼠标，按 F9 可停止演奏。
+- 在「我的曲库」点「刷新曲库」即可补齐新谱。清单核对一致且下载成功后，已下架的在线谱会从曲库移除。手动导入的谱和内置谱保留。
+- 在新版编辑在线曲谱后，点「保存为本地谱」可保留修改，并获得本地短号。旧版编辑过的在线谱可能仍有在线标记，请在刷新前导出想保留的修改，再作为 TXT 导入。
+- 更新前先停止演奏。手动升级时请保留原目录里的 `JianpuData` 和 `_新版设置.txt`。Windows 单文件版已内置唢呐组件，首次启用时会在本机准备运行文件。
 
 ## v10.38 选曲后直接演奏（2026-12-18）
 

@@ -1,8 +1,8 @@
-version=10.38
-exe=JianpuPlayer-10.38.exe
-exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.38.exe
-exe_url2=https://github.com/zhangkun2004/jianpu/releases/download/v10.38/JianpuPlayer-10.38.exe?download=1
-exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.38.exe
-size=3084288
-sha256=07954d0e6ec518d80f2ff29c24ac671ed59bdf8c66a3ca9eeba774e08167a4ec
-notes=选曲后点「开始演奏」或回到游戏按 F8，按预设键位立即起奏，取消选窗口和倒计时。按键会发给前台窗口，请确认游戏在前台。切换窗口自动停止，F9 停止，F10 急停。请先停止演奏再更新。
+version=10.42
+exe=JianpuPlayer-10.42.exe
+exe_url=https://raw.githubusercontent.com/zhangkun2004/jianpu/main/dist/JianpuPlayer-10.42.exe
+exe_url2=https://github.com/zhangkun2004/jianpu/releases/download/v10.42/JianpuPlayer-10.42.exe?download=1
+exe_url3=https://api.github.com/repos/zhangkun2004/jianpu/contents/dist/JianpuPlayer-10.42.exe
+size=24584704
+sha256=08c73351ca031e8fae03322da1dd863d05a3d86542ae9096f5aa61a6b079931c
+notes=支持竹笛、21 键和唢呐。点「我的曲库 → 刷新曲库」可补齐新谱并移除已下架的在线谱，手动导入的谱保留。新版编辑后保存的谱会转为本地谱。旧版编辑过的在线谱可能仍有在线标记，请在刷新前导出想保留的修改。

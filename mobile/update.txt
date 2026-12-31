@@ -1,6 +1,6 @@
-versionCode=31
-versionName=1.2.0
-apk=mobile/JianpuMobile-v1.2.0.apk
-sha256=bb23839f6b5ee7df01d10402afd91cc113344777fb45570b6502479871d646ad
+versionCode=33
+versionName=1.2.1
+apk=mobile/JianpuMobile-v1.2.1.apk
+sha256=6d8d6ced56f83766a8d0f0e521771c91eba510a9442dce01421818baf5136cf1
 size=1141322
-notes=笛子和唢呐合并到同一个应用。点悬浮面板左上角的乐器名即可切换，两种乐器分别保存曲目、速度和校准位置。在「曲库」点「刷新曲库」可同时更新两套曲谱，主页支持批量导入 TXT。
+notes=在主页或悬浮窗点「刷新曲库」，笛子和唢呐会一起更新。清单核对一致且下载成功后，自动移除已下架的在线谱，保留手动导入的谱。网络异常时暂缓清理。
